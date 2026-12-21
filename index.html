@@ -1,40 +1,966 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard Eco + LF</title>
-<style>
-:root{--eco:#b7c98a;--lf:#8fc1f0}*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#101408;color:#f2f5e9;margin:0;padding:24px;max-width:1200px;margin:auto}
-h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:13px;margin-bottom:18px}
-.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{background:#1b2110;color:#f2f5e9;border:1px solid #39451f;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:14px}
-.tabs button.on{background:var(--eco);color:#101408;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
-.card{background:#1b2110;border:1px solid #39451f;border-radius:14px;padding:16px}.card.eco{border-top:4px solid var(--eco)}.card.lf{border-top:4px solid var(--lf)}
-.v{font-size:25px;font-weight:700}.l{opacity:.75;font-size:13px}
-.bar{height:16px;background:#2a3319;border-radius:8px;overflow:hidden;display:flex}.bar .e{background:var(--eco)}.bar .f{background:var(--lf)}
-.chart{display:flex;align-items:flex-end;gap:3px;height:220px;margin-top:24px;border-bottom:1px solid #39451f;padding-top:10px}
-.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.col .e{background:var(--eco)}.col .f{background:var(--lf)}
-.col.proj{opacity:.35}.days{display:flex;gap:3px}.days span{flex:1;text-align:center;font-size:10px;opacity:.6}
-.legend{font-size:13px;opacity:.85;margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 5px 0 14px}
-h2{font-size:17px;margin:28px 0 6px}small{opacity:.7}
-</style></head><body>
-<h1>Dashboard Eco + LF · dezembro</h1><div class="sub" id="u"></div>
-<div class="bar"><div class="e" id="be"></div><div class="f" id="bf"></div></div>
-<div class="tabs"><button data-t="geral" class="on">Visão geral</button><button data-t="leads">Leads</button><button data-t="seg">Seguidores</button></div>
-<div id="view"></div>
-<script>
-const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-let D=null,tab='geral';
-const card=(l,v,c='')=>`<div class="card ${c}"><div class="l">${l}</div><div class="v">${v}</div></div>`;
-function chart(rows,max,fmt){return `<div class="chart">${rows.map(r=>`<div class="col ${r.proj?'proj':''}" title="${r.title}"><div class="f" style="height:${r.lf/max*100}%"></div><div class="e" style="height:${r.eco/max*100}%"></div></div>`).join('')}</div><div class="days">${rows.map(r=>`<span>${r.dia}</span>`).join('')}</div><div class="legend"><span class="dot" style="background:var(--eco)"></span>Eco<span class="dot" style="background:var(--lf)"></span>LF · barras claras = projeção</div>`}
-function render(){const d=D;let h='';
- if(tab==='geral'){h=`<div class="grid">${card('Gasto total',brl(d.total))}${card('Eco',brl(d.eco),'eco')}${card('LF',brl(d.lf),'lf')}${card('Folga até R$ 5.000',brl(d.folga))}${card('Projeção de fechamento',brl(d.projecao))}${card('Ritmo orçado',brl(d.ritmo_total)+'/dia')}</div><h2>Gasto por dia</h2>`+
-  chart(d.dias.map(x=>({dia:x.dia,eco:x.eco,lf:x.lf,proj:x.tipo==='Projeção',title:`${x.dia}/12 Eco ${brl(x.eco)} LF ${brl(x.lf)}`})),Math.max(...d.dias.map(x=>x.eco+x.lf)));}
- if(tab==='leads'){const tot=d.leads_eco+d.leads_lf;h=`<div class="grid">${card('Leads no mês',tot)}${card('Eco',d.leads_eco+' leads','eco')}${card('LF',d.leads_lf+' leads','lf')}${card('Custo por lead Eco',brl(d.eco/d.leads_eco),'eco')}${card('Custo por lead LF',brl(d.lf/d.leads_lf),'lf')}${card('Custo por lead geral',brl(d.total/tot))}</div><h2>Leads por dia</h2>`+
-  chart(d.dias.filter(x=>x.tipo!=='Projeção').map(x=>({dia:x.dia,eco:x.leads_eco,lf:x.leads_lf,title:`${x.dia}/12 Eco ${x.leads_eco} LF ${x.leads_lf}`})),Math.max(1,...d.dias.map(x=>x.leads_eco+x.leads_lf)));}
- if(tab==='seg'){h=`<div class="grid">${card('Novos seguidores (anúncios)',d.seguidores_total.toLocaleString('pt-BR'))}${card('Eco @ecodigitall',d.seguidores_eco,'eco')}${card('LF @luizfelipe.tp',d.seguidores_lf.toLocaleString('pt-BR'),'lf')}</div><p><small>Seguidores novos atribuídos aos anúncios em dezembro. Total de seguidores do perfil não está disponível nesta leitura.</small></p>`;}
- document.getElementById('view').innerHTML=h;}
-document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
-async function load(){D=await (await fetch('data.json?t='+Date.now())).json();
- document.getElementById('be').style.width=(D.eco/D.meta*100)+'%';document.getElementById('bf').style.width=(D.lf/D.meta*100)+'%';
- document.getElementById('u').textContent='Meta de dezembro: R$ 5.000 · Atualizado em '+new Date(D.atualizado_em).toLocaleString('pt-BR')+' · atualiza a cada 30 minutos';
- render();}
-load();setInterval(load,5*60*1000);
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>Dashboard Eco + LF para a equipe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #07100c;
+        --surface: #0c1410;
+        --surface-2: #111c16;
+        --text: #f2f7ee;
+        --dim: #9db3a4;
+        --border: #243830;
+        --eco: #b7c98a;
+        --eco-bright: #c4d69a;
+        --lf: #8fc1f0;
+        --amber: #f5b544;
+        --green: #2ee6a8;
+        --on-accent: #101605;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body {
+        font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        overflow-x: clip;
+      }
+      button { min-height: 2.25rem; font: inherit; cursor: pointer; }
+      .glow {
+        pointer-events: none;
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 18rem;
+        background:
+          radial-gradient(55% 100% at 22% 0%, rgba(183, 201, 138, 0.28) 0%, rgba(7, 16, 12, 0) 100%),
+          radial-gradient(55% 100% at 80% 0%, rgba(143, 193, 240, 0.26) 0%, rgba(7, 16, 12, 0) 100%);
+      }
+      main {
+        position: relative;
+        max-width: 1090px;
+        margin: 0 auto;
+        padding: 2rem 1rem 4rem;
+      }
+      @media (min-width: 640px) { main { padding-left: 1.5rem; padding-right: 1.5rem; } }
+
+      header { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem; }
+      .brand { display: flex; align-items: center; gap: 0.75rem; flex-shrink: 0; }
+      .brand img { height: 3.5rem; width: auto; display: block; }
+      .brand .divider {
+        width: 1px; height: 2.5rem;
+        background: linear-gradient(to bottom, var(--eco), var(--lf));
+        opacity: 0.6;
+      }
+      .lf-mark {
+        display: flex; align-items: center; justify-content: center;
+        width: 3.5rem; height: 3.5rem; border-radius: 1rem;
+        border: 1px solid rgba(143, 193, 240, 0.7);
+        background: rgba(143, 193, 240, 0.1);
+        color: var(--lf); font-weight: 800; letter-spacing: -0.02em;
+      }
+      .head-text { flex: 1; min-width: 220px; }
+      .eyebrow {
+        margin: 0; font-size: 11px; font-weight: 700;
+        letter-spacing: 0.22em; text-transform: uppercase; color: var(--eco);
+      }
+      .eyebrow .dim { color: var(--dim); }
+      .eco-c { color: var(--eco); }
+      .lf-c { color: var(--lf); }
+      h1 { margin: 0.25rem 0 0; font-size: 1.875rem; font-weight: 800; line-height: 1.15; }
+      @media (min-width: 640px) { h1 { font-size: 2.25rem; } }
+      .updated {
+        margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--dim);
+        display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem;
+      }
+      .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--green); display: inline-block; }
+      .updated strong { color: var(--text); }
+
+      .ticker {
+        margin-top: 2rem; transform: rotate(-1deg);
+        overflow: hidden; border-radius: 0.5rem; padding: 0.5rem 0;
+        background: linear-gradient(90deg, #c4d69a 0%, #b7c98a 45%, #8fc1f0 100%);
+      }
+      .ticker-track {
+        display: flex; width: max-content; white-space: nowrap;
+        font-size: 0.875rem; font-weight: 800; text-transform: uppercase;
+        letter-spacing: 0.03em; color: #101605;
+        animation: ticker-scroll 36s linear infinite;
+      }
+      @keyframes ticker-scroll {
+        from { transform: translateX(0); }
+        to { transform: translateX(-50%); }
+      }
+      @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none; } }
+
+      .filters { margin-top: 2rem; display: flex; flex-wrap: wrap; gap: 0.75rem; }
+      .pill-group {
+        display: flex; border-radius: 999px; padding: 0.25rem;
+        border: 1px solid var(--border); background: var(--surface);
+      }
+      .pill-group button {
+        border: 0; background: transparent; color: var(--dim);
+        border-radius: 999px; padding: 0.375rem 0.875rem;
+        font-size: 0.875rem; font-weight: 600; min-height: 2.25rem;
+      }
+      .pill-group button[aria-pressed="true"] { background: var(--eco-bright); color: var(--on-accent); }
+      .pill-group button[data-active-bg="grad"][aria-pressed="true"] {
+        background: linear-gradient(90deg, var(--eco-bright), var(--lf));
+      }
+      .pill-group button[data-active-bg="lf"][aria-pressed="true"] { background: var(--lf); }
+      .pill-group.view-group { border-color: rgba(183, 201, 138, 0.45); }
+      .pill-group.view-group button { padding: 0.5rem 1.25rem; font-weight: 800; font-size: 0.9375rem; }
+      .view-note {
+        margin-top: 1rem; border-radius: 0.75rem; padding: 0.75rem 1rem;
+        border: 1px solid var(--border); background: var(--surface);
+        font-size: 0.8125rem; line-height: 1.6; color: var(--dim);
+      }
+      .view-note strong { color: var(--text); }
+
+      section { margin-top: 3rem; }
+      section h2 { margin: 0.25rem 0 1.25rem; font-size: 1.5rem; font-weight: 800; }
+      @media (min-width: 640px) { section h2 { font-size: 1.875rem; } }
+      .grad-text {
+        background: linear-gradient(90deg, var(--eco), var(--lf));
+        -webkit-background-clip: text; background-clip: text; color: transparent;
+      }
+      .alert {
+        margin-bottom: 1rem; border-radius: 0.75rem; padding: 0.75rem 1rem;
+        font-size: 0.875rem; line-height: 1.5;
+        border: 1px solid rgba(245, 181, 68, 0.6);
+        background: rgba(245, 181, 68, 0.1); color: var(--amber);
+      }
+      .kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+      @media (min-width: 1024px) { .kpis { grid-template-columns: repeat(4, 1fr); } }
+      .kpi {
+        border: 1px solid var(--border); background: var(--surface);
+        border-radius: 1rem; padding: 1rem; min-width: 0;
+      }
+      .kpi .label {
+        margin: 0; font-size: 11px; font-weight: 700;
+        letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim);
+      }
+      .kpi .value {
+        margin: 0.5rem 0 0; font-size: 21px; font-weight: 800;
+        line-height: 1; white-space: nowrap;
+      }
+      @media (min-width: 640px) { .kpi .value { font-size: 32px; } }
+      .kpi .value.amber { color: var(--amber); }
+      .kpi .sub { margin: 0.5rem 0 0; font-size: 0.75rem; line-height: 1.5; color: var(--dim); }
+
+      .card {
+        margin-top: 1rem; border: 1px solid var(--border);
+        background: var(--surface); border-radius: 1rem; padding: 1rem;
+      }
+      .row-between {
+        display: flex; flex-wrap: wrap; justify-content: space-between;
+        gap: 0.5rem; font-size: 0.875rem;
+      }
+      .dim { color: var(--dim); }
+      .bar-track {
+        margin-top: 0.75rem; height: 0.75rem; border-radius: 999px;
+        background: var(--surface-2); overflow: hidden;
+      }
+      .bar-fill { height: 100%; border-radius: 999px; background: var(--amber); }
+      .split-track {
+        margin-top: 0.75rem; height: 1rem; border-radius: 999px;
+        background: var(--surface-2); overflow: hidden; display: flex;
+      }
+      .split-eco { height: 100%; background: var(--eco); }
+      .split-lf { height: 100%; background: var(--lf); }
+      .swatch {
+        display: inline-block; width: 0.625rem; height: 0.625rem;
+        border-radius: 2px; margin-right: 0.5rem;
+      }
+      .swatch.eco { background: var(--eco); }
+      .swatch.lf { background: var(--lf); }
+      .swatch.proj {
+        background: linear-gradient(90deg, rgba(183, 201, 138, 0.45), rgba(143, 193, 240, 0.45));
+      }
+      .note { margin: 0.5rem 0 0; font-size: 0.75rem; color: var(--dim); }
+
+      .accounts { margin-top: 1rem; display: grid; gap: 0.75rem; }
+      @media (min-width: 640px) { .accounts { grid-template-columns: repeat(2, 1fr); } }
+      .account {
+        border-radius: 1rem; background: var(--surface); padding: 1rem;
+        border: 1px solid var(--border);
+      }
+      .account.eco { border-color: rgba(183, 201, 138, 0.35); }
+      .account.lf { border-color: rgba(143, 193, 240, 0.35); }
+      .account .name { margin: 0; font-weight: 700; display: flex; align-items: center; gap: 0.5rem; }
+      .account .big { margin: 0.5rem 0 0; font-size: 1.5rem; font-weight: 800; }
+      .account .meta { margin: 0.25rem 0 0; font-size: 0.875rem; color: var(--dim); }
+      .account .month {
+        margin: 0.5rem 0 0; padding-top: 0.5rem; font-size: 0.75rem; color: var(--dim);
+        border-top: 1px solid rgba(36, 56, 48, 0.6);
+      }
+
+      .table-wrap {
+        display: none; overflow: hidden; border-radius: 1rem;
+        border: 1px solid var(--border); background: var(--surface);
+      }
+      @media (min-width: 768px) { .table-wrap { display: block; } }
+      table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+      th {
+        text-align: left; padding: 0.75rem 1rem; font-size: 11px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim);
+        border-bottom: 1px solid var(--border);
+      }
+      td { padding: 0.75rem 1rem; border-bottom: 1px solid rgba(36, 56, 48, 0.5); vertical-align: top; }
+      tr:last-child td { border-bottom: 0; }
+      .num-r { text-align: right; }
+      th.num-r { text-align: right; }
+      .camp-name { font-weight: 600; overflow-wrap: anywhere; }
+      .camp-real {
+        display: block; margin-top: 0.125rem; font-size: 0.75rem; color: var(--dim);
+        max-width: min(340px, 100%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      }
+      .badges { margin-top: 0.25rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 11px; }
+      .badge {
+        border-radius: 0.25rem; padding: 0.125rem 0.375rem;
+        font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      }
+      .badge.leads-eco { background: rgba(183, 201, 138, 0.14); color: var(--eco); }
+      .badge.leads-lf { background: rgba(143, 193, 240, 0.14); color: var(--lf); }
+      .badge.impulso { background: rgba(255, 255, 255, 0.1); color: var(--dim); }
+      .badge.acct-eco { border: 1px solid rgba(183, 201, 138, 0.45); color: var(--eco); font-weight: 600; }
+      .badge.acct-lf { border: 1px solid rgba(143, 193, 240, 0.45); color: var(--lf); font-weight: 600; }
+      .status-active { color: var(--green); font-weight: 600; }
+      .status-paused { color: var(--dim); }
+
+      .camp-cards { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
+      @media (min-width: 768px) { .camp-cards { display: none; } }
+      .camp-cards li {
+        border-radius: 1rem; background: var(--surface); padding: 1rem;
+        border: 1px solid var(--border); min-width: 0; overflow: hidden;
+      }
+      .camp-cards li.eco { border-color: rgba(183, 201, 138, 0.35); }
+      .camp-cards li.lf { border-color: rgba(143, 193, 240, 0.35); }
+      .camp-head { display: flex; justify-content: space-between; gap: 0.75rem; align-items: flex-start; }
+      .camp-head .spend { font-weight: 700; white-space: nowrap; }
+      .mini-stats {
+        margin: 0.75rem 0 0; display: grid; grid-template-columns: repeat(4, 1fr);
+        gap: 0.5rem; text-align: center;
+      }
+      .mini-stats dd { margin: 0; font-size: 0.875rem; font-weight: 700; }
+      .mini-stats dt {
+        margin-top: 0.125rem; font-size: 10px; font-weight: 600;
+        letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim);
+      }
+      .empty {
+        border: 1px solid var(--border); background: var(--surface);
+        border-radius: 1rem; padding: 1.5rem; font-size: 0.875rem; color: var(--dim);
+      }
+
+      .chart-box { position: relative; }
+      .chart-box svg { display: block; width: 100%; height: auto; }
+      .chart-tip {
+        position: absolute; pointer-events: none; z-index: 5;
+        max-width: 260px; border-radius: 0.75rem; padding: 0.5rem 0.75rem;
+        border: 1px solid var(--border); background: #111c16;
+        font-size: 0.875rem; line-height: 1.45; box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        opacity: 0; transition: opacity 0.12s ease;
+      }
+      .chart-tip.show { opacity: 1; }
+      .legend {
+        margin-top: 0.75rem; display: flex; flex-wrap: wrap;
+        gap: 0.25rem 1.25rem; font-size: 0.75rem; color: var(--dim);
+      }
+
+      .timeline {
+        list-style: none; margin: 0 0 0 0.5rem; padding: 0;
+        border-left: 1px solid var(--border); position: relative;
+      }
+      .timeline li { position: relative; padding: 0 0 1.5rem 1.5rem; }
+      .timeline li:last-child { padding-bottom: 0; }
+      .timeline .tl-dot {
+        position: absolute; left: -7px; top: 4px;
+        width: 0.875rem; height: 0.875rem; border-radius: 999px; border: 2px solid;
+      }
+      .timeline p { margin: 0; font-size: 0.875rem; }
+      .timeline .tl-change { margin-top: 0.25rem; color: var(--dim); line-height: 1.55; }
+      .timeline .tl-meta { margin-top: 0.25rem; font-size: 0.75rem; color: var(--dim); }
+      .planned-badge {
+        margin-left: 0.5rem; border-radius: 999px; padding: 0.125rem 0.5rem;
+        border: 1px solid rgba(245, 181, 68, 0.6); color: var(--amber);
+        font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
+      }
+
+      footer {
+        margin-top: 3.5rem; border-top: 1px solid var(--border);
+        padding-top: 1.25rem; text-align: center;
+        font-size: 0.75rem; color: var(--dim); line-height: 1.7;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="glow" aria-hidden="true"></div>
+    <main>
+      <header>
+        <div class="brand">
+          <img src="data:image/png;base64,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" alt="Eco Digital" />
+          <span class="divider" aria-hidden="true"></span>
+          <div class="lf-mark" aria-hidden="true">LF</div>
+        </div>
+        <div class="head-text">
+          <p class="eyebrow">
+            <span class="eco-c">Eco Digital</span><span class="dim"> + </span><span class="lf-c">LF</span><span class="dim"> · Tráfego pago · Dezembro/2026</span>
+          </p>
+          <h1>Dashboard de gastos <span class="eco-c">Eco</span> <span class="dim">+</span> <span class="lf-c">LF</span></h1>
+          <p class="updated">
+            <span class="dot" aria-hidden="true"></span>
+            <span id="updated-line">Carregando números ao vivo da Meta…</span>
+          </p>
+        </div>
+      </header>
+
+      <div class="ticker" id="ticker" aria-label="Resumo de dezembro"></div>
+
+      <div class="filters">
+        <div class="pill-group view-group" role="group" aria-label="Visualização: leads ou seguidores" id="view-filter">
+          <button type="button" data-value="leads" aria-pressed="true">Leads</button>
+          <button type="button" data-value="followers" data-active-bg="grad" aria-pressed="false">Seguidores</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="Conta" id="account-filter">
+          <button type="button" data-value="all" data-active-bg="grad" aria-pressed="true">Visão geral</button>
+          <button type="button" data-value="eco" aria-pressed="false">Eco</button>
+          <button type="button" data-value="lf" data-active-bg="lf" aria-pressed="false">LF</button>
+        </div>
+        <div class="pill-group" role="group" aria-label="Período" id="period-filter">
+          <button type="button" data-value="today" aria-pressed="false">Hoje</button>
+          <button type="button" data-value="yesterday" aria-pressed="false">Ontem</button>
+          <button type="button" data-value="last7d" aria-pressed="false">7 dias</button>
+          <button type="button" data-value="month" aria-pressed="true">Este mês</button>
+        </div>
+      </div>
+
+      <section aria-labelledby="saude-title">
+        <p class="eyebrow">Plano de dezembro</p>
+        <h2 id="saude-title">Saúde <span class="grad-text">do plano</span></h2>
+        <div id="plan-alert"></div>
+        <div class="kpis" id="plan-kpis"></div>
+        <div class="card">
+          <div class="row-between">
+            <span style="font-weight:600" id="progress-label"></span>
+            <span class="dim" id="status-note"></span>
+          </div>
+          <div class="bar-track" role="img" id="progress-track">
+            <div class="bar-fill" id="progress-fill"></div>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="total-title">
+        <p class="eyebrow" id="total-eyebrow"></p>
+        <h2 id="total-title">Total <span class="grad-text">investido</span></h2>
+        <div class="kpis" id="period-kpis"></div>
+        <div id="view-note"></div>
+        <div class="card">
+          <div class="row-between" id="split-labels"></div>
+          <div class="split-track" id="split-track"></div>
+          <p class="note">Divisão do investido entre as contas no período selecionado.</p>
+        </div>
+        <div class="accounts" id="accounts"></div>
+      </section>
+
+      <section aria-labelledby="camp-title">
+        <p class="eyebrow" id="camp-eyebrow"></p>
+        <h2 id="camp-title">Campanhas <span class="grad-text">consolidadas</span></h2>
+        <div id="campaigns"></div>
+      </section>
+
+      <section aria-labelledby="dia-title">
+        <p class="eyebrow">Dezembro/2026</p>
+        <h2 id="dia-title">Investimento <span class="grad-text">por dia</span></h2>
+        <div class="card" style="margin-top:0">
+          <div class="chart-box" id="chart-box">
+            <div class="chart-tip" id="chart-tip" role="status"></div>
+          </div>
+          <div class="legend">
+            <span><span class="swatch eco"></span><span class="eco-c" style="font-weight:600">Eco</span> real</span>
+            <span><span class="swatch lf"></span><span class="lf-c" style="font-weight:600">LF</span> real</span>
+            <span><span class="swatch proj"></span>Projeção no ritmo orçado atual (hoje é parcial)</span>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="mud-title">
+        <p class="eyebrow">Linha do tempo</p>
+        <h2 id="mud-title">Mudanças <span class="grad-text">e pontuações</span></h2>
+        <ol class="timeline" id="timeline"></ol>
+      </section>
+
+      <footer>
+        Dados da Meta (<span class="eco-c" style="font-weight:600">Eco Anúncios</span> +
+        <span class="lf-c" style="font-weight:600">LF - Anúncios</span>) lidos em <span id="footer-updated">—</span>,
+        horário de Recife. Novos seguidores são os follows atribuídos aos anúncios
+        (<span class="eco-c" style="font-weight:600">@ecodigitall</span> e
+        <span class="lf-c" style="font-weight:600">@luizfelipe.tp</span>); o total de seguidores
+        dos perfis não está disponível nesta leitura.<br />
+        A soma dos dias pode diferir alguns centavos do total da conta na leitura ao vivo da Meta.<br />
+        Versão para a equipe: esta página busca os números novos a cada 30 minutos, sem republicação manual.
+      </footer>
+    </main>
+
+    <script>
+      // Dados ao vivo de data.json (gerado a cada 30 minutos a partir da Meta).
+      var DATA = null, ECO_DAILY = [], LF_DAILY = [], TODAY_DAY = 1, TARGET = 5000;
+      var CAMPAIGNS = { month: [], today: [], yesterday: [], last7d: [] };
+      var ACCOUNT_MONTH = { eco: {spend:0,leads:0,impressions:0,clicks:0,follows:0}, lf: {spend:0,leads:0,impressions:0,clicks:0,follows:0} };
+      var UPDATED_LABEL = "—", UPDATED_SHORT = "—";
+      var DAY_NOTES = {
+        1: "Início do mês; gasto alto nas duas contas (outras campanhas ativas).",
+        7: "Manchete (banners + Reels) entra na Eco.",
+        8: "Dia de entrega muito baixa nas duas contas.",
+        9: "Eco: FORMS R$80/dia e MQL R$30,80/dia. Banners separados e ativados.",
+        10: "Eco: 20 anúncios Feed ativados à tarde.",
+        11: "Eco: Caixinha ativada. Pedro sobe Eco para FORMS R$100/dia e MQL R$40/dia.",
+        12: "LF PDV volta a trazer lead barato. Post Black LF acima do orçamento.",
+        13: "Eco cara no fim de semana; LF PDV segue bem.",
+        14: "AD15 Eco pausado. Post Black LF pausado. Teste de públicos LF ativado.",
+        16: "Eco: 40 banners de consultoria gratuita e Reels AD82 ativos; 25 anúncios sem lead pausados.",
+        17: "Eco: dia forte de leads (54). LF PDV quase sem entrega; boosts de post ativos.",
+        18: "Redução antecipada: Eco FORMS no mínimo do Meta e MQL pausada. LF PDV pausada; boosts da LF gastaram R$ 94,42 no dia. TOP CRIATIVOS pausada.",
+        21: "Decisão de Pedro: Eco pausada e apenas 1 turbinar ativo na LF, o post da Black a R$ 35/dia.",
+        31: "Fechamento do mês. Comparar total com a meta de R$ 5.000."
+      };
+      var TIMELINE = [
+        ["09/12","Eco FORMS + MQL","Realocação: FORMS sobe, MQL cai. FORMS trazia lead a R$15,33 contra R$33,12 da MQL (01–09/12).","FORMS R$80/dia · MQL R$30,80/dia","Muse, com aprovação de Pedro",false],
+        ["09/12","Eco 02 - Banners","Banners Manchete separados em conjunto próprio nas duas campanhas e ativados.","Dentro do orçamento das campanhas","Muse, com aprovação de Pedro",false],
+        ["09/12","LF PDV","Reels Manchete já estavam ativos no conjunto 00 - Aberto (AD25–AD34). Não reenviar.","PDV R$100/dia","Pedro (manual)",false],
+        ["10/12","Eco 02 - Banners/Feed","20 anúncios Feed ativados (5 manchetes × 2 fotos, nas duas campanhas).","Dentro do orçamento das campanhas","Muse, com aprovação de Pedro",false],
+        ["11/12","Eco 03 - Caixinha","6 vídeos Caixinha subidos nas duas campanhas (12 anúncios) e ativados.","Dentro do orçamento das campanhas","Muse, com aprovação de Pedro",false],
+        ["11/12","Eco FORMS + MQL","Pedro aumenta os orçamentos da Eco.","FORMS R$100/dia · MQL R$40/dia","Pedro",false],
+        ["11/12","LF conjuntos de teste","Conjuntos 01 - Teste Público Varejo e 02 - Teste Público Empreendedorismo criados, pausados.","Divide os R$100/dia da PDV","Pedro (manual)",false],
+        ["14/12","LF conjuntos de teste","Os 4 anúncios dos conjuntos de teste são ativados. O teste começa de verdade.","Divide os R$100/dia da PDV","Pedro (manual)",false],
+        ["14/12","Eco AD15 FORMS","AD15 pausado: R$33,48 no fim de semana, 0 leads.","—","Muse, com aprovação de Pedro",false],
+        ["18/12","Eco FORMS + MQL","Redução antecipada, mas o Meta recusou R$ 10/dia: a FORMS ficou no mínimo aceito (R$ 28,95/dia) e a MQL pausada, com orçamento guardado de R$ 23,16/dia. Post Black da Eco pausado.","FORMS R$ 28,95/dia · MQL pausada (R$ 23,16/dia guardados)","Muse, com aprovação de Pedro",false],
+        ["18/12","LF PDV + boosts","LF PDV pausada por decisão de Pedro (orçamento guardado de R$ 100,00/dia; baixar antes de qualquer reativação). Boosts da LF gastaram R$ 94,42 só em 18/12.","Boosts intencionais","Pedro (manual)",false],
+        ["18/12","Eco TOP CRIATIVOS","Campanha TOP CRIATIVOS criada e pausada, aguardando decisão. Sem gasto em dezembro.","R$ 30,00/dia guardados · pausada","—",false],
+        ["21/12","Eco + LF (decisão de Pedro)","Eco pausada (FORMS pausada; MQL já estava) e apenas 1 turbinar ativo na LF, o post da Black. Ritmo orçado atual e projeção de fechamento são os números ao vivo no topo desta página.","Eco R$ 0/dia · LF Black R$ 35/dia","Pedro",false],
+        ["31/12","Eco + LF","Fechamento do mês e comparação com a meta.","Meta R$ 5.000","—",true]
+      ];
+      var brl = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" });
+      var brl0 = new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
+      var num = new Intl.NumberFormat("pt-BR");
+      function fmtBRL(v) { return brl.format(v); }
+      function fmtPct(v) {
+        if (v === null || v === undefined) return "—";
+        return v.toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + "%";
+      }
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+      function plannedBudget(day) {
+        if (day < TODAY_DAY) return { eco: 0, lf: 0 };
+        return { eco: DATA.ritmo_eco, lf: DATA.ritmo_lf };
+      }
+      function metaPermite() { return Math.max(0, TARGET - mtd) / Math.max(1, 32 - TODAY_DAY); }
+      function sumRows(rows, days) {
+        var acc = { spend: 0, leads: 0, clicks: 0, reach: 0, impressions: 0, follows: 0 };
+        rows.forEach(function (r) {
+          if (days && days.indexOf(r[0]) === -1) return;
+          acc.spend += r[1]; acc.leads += r[2];
+          if (r[3] === null) acc.clicks = null; else if (acc.clicks !== null) acc.clicks += r[3];
+          if (r[4] === null) acc.reach = null; else if (acc.reach !== null) acc.reach += r[4];
+          if (r[5] === null) acc.impressions = null; else if (acc.impressions !== null) acc.impressions += r[5];
+          if (r[6] === null) acc.follows = null; else if (acc.follows !== null) acc.follows += r[6] || 0;
+        });
+        return acc;
+      }
+      // Seguidores por período/conta a partir das campanhas. O custo por
+      // seguidor usa só a base de impulso: gasto das campanhas de post/perfil
+      // dividido pelos seguidores que essas campanhas geraram.
+      function followStats(period, account) {
+        var acc = { follows: 0, impulsoSpend: 0, impulsoFollows: 0, leadsCampFollows: 0 };
+        CAMPAIGNS[period].forEach(function (c) {
+          if (account && account !== "all" && c.account !== account) return;
+          acc.follows += c.follows;
+          if (c.leadsObj) acc.leadsCampFollows += c.follows;
+          else { acc.impulsoSpend += c.spend; acc.impulsoFollows += c.follows; }
+        });
+        acc.costPerFollower = acc.impulsoFollows > 0 ? acc.impulsoSpend / acc.impulsoFollows : null;
+        return acc;
+      }
+
+      var mtdEco, mtdLf, mtd, leadsMonth, spentToday, projection, paceReal, last7Days;
+      function applyAccountMonth(data, account) {
+        var t = ACCOUNT_MONTH[account];
+        data.spend = t.spend; data.leads = t.leads; data.impressions = t.impressions;
+        data.clicks = t.clicks; data.follows = t.follows;
+        return data;
+      }
+      function computeDerived() {
+        mtdEco = applyAccountMonth(sumRows(ECO_DAILY, null), "eco");
+        mtdLf = applyAccountMonth(sumRows(LF_DAILY, null), "lf");
+        mtd = DATA.total; leadsMonth = mtdEco.leads + mtdLf.leads;
+        var tEco = ECO_DAILY.filter(function(r){return r[0]===TODAY_DAY;})[0];
+        var tLf = LF_DAILY.filter(function(r){return r[0]===TODAY_DAY;})[0];
+        spentToday = (tEco ? tEco[1] : 0) + (tLf ? tLf[1] : 0);
+        projection = DATA.projecao;
+        last7Days = [];
+        for (var d = Math.max(1, TODAY_DAY - 7); d < TODAY_DAY; d++) last7Days.push(d);
+        paceReal = last7Days.length ? (sumRows(ECO_DAILY, last7Days).spend + sumRows(LF_DAILY, last7Days).spend) / last7Days.length : 0;
+        PERIOD_DAYS.today = [TODAY_DAY];
+        PERIOD_DAYS.yesterday = [TODAY_DAY - 1];
+        PERIOD_DAYS.last7d = last7Days;
+      }
+      var PERIOD_LABELS = { today: "Hoje", yesterday: "Ontem", last7d: "7 dias", month: "Este mês" };
+      var PERIOD_DAYS = { today: [1], yesterday: [0], last7d: [], month: null };
+      var state = { account: "all", period: "month", view: "leads" };
+
+      function kpi(label, value, sub, amber) {
+        return '<div class="kpi"><p class="label">' + esc(label) + '</p>' +
+          '<p class="value' + (amber ? " amber" : "") + '">' + esc(value) + "</p>" +
+          '<p class="sub">' + esc(sub) + "</p></div>";
+      }
+
+      function renderTicker() {
+        var followsMonth = mtdEco.follows + mtdLf.follows;
+        var impulsoMonth = followStats("month", "all");
+        var items = [
+          "Meta de dezembro " + brl0.format(TARGET),
+          "Gasto até agora " + fmtBRL(mtd),
+          "Faltam " + fmtBRL(Math.max(0, TARGET - mtd)),
+          "Leads no mês " + num.format(leadsMonth),
+          "Custo por lead " + (leadsMonth > 0 ? fmtBRL(mtd / leadsMonth) : "—"),
+          "Novos seguidores no mês " + num.format(followsMonth),
+          "Custo por seguidor (impulso) " +
+            (impulsoMonth.costPerFollower !== null ? fmtBRL(impulsoMonth.costPerFollower) : "—"),
+          "Eco " + fmtBRL(mtdEco.spend),
+          "LF " + fmtBRL(mtdLf.spend),
+          "Ritmo orçado atual " + fmtBRL(DATA.ritmo_total) + "/dia · meta permite ~" + fmtBRL(metaPermite()) + "/dia",
+          "Atualizado em " + UPDATED_LABEL + " (Recife)",
+          "Projeção de fechamento " + fmtBRL(projection)
+        ];
+        var line = items.join("  ✦  ") + "  ✦  ";
+        document.getElementById("ticker").innerHTML =
+          '<div class="ticker-track"><span aria-hidden="true">' + esc(line.repeat(2)) +
+          '</span><span aria-hidden="true">' + esc(line.repeat(2)) + "</span></div>";
+      }
+
+      function renderPlan() {
+        var over = projection > TARGET;
+        document.getElementById("plan-alert").innerHTML = over
+          ? '<div class="alert"><strong>Atenção:</strong> no ritmo atual, dezembro passa da meta. ' +
+            "Premissa: ritmo orçado das campanhas ativas na leitura de " + esc(fmtBRL(DATA.ritmo_total)) + "/dia " +
+            "(Eco " + esc(fmtBRL(DATA.ritmo_eco)) + " + LF " + esc(fmtBRL(DATA.ritmo_lf)) + "), resto de hoje + dias cheios até 31/12. " +
+            "Projeção de fechamento: " + esc(fmtBRL(projection)) + ", ou seja, " +
+            esc(fmtBRL(projection - TARGET)) + " acima da meta de " + esc(brl0.format(TARGET)) +
+            " se nada mudar. Para fechar em " + esc(brl0.format(TARGET)) +
+            " o ritmo precisa cair para ~" + esc(fmtBRL(metaPermite())) + "/dia. " +
+            "Gasto real varia por dia e pode passar do orçamento diário.</div>"
+          : '<div class="alert" style="border-color:rgba(46,230,168,0.55);background:rgba(46,230,168,0.08);color:var(--text)">' +
+            "<strong>Plano dentro da meta:</strong> projeção de fechamento " + esc(fmtBRL(projection)) +
+            ", dentro do teto de " + esc(brl0.format(TARGET)) + ".</div>";
+        document.getElementById("plan-kpis").innerHTML =
+          kpi("Gasto no mês", fmtBRL(mtd),
+            (mtd / TARGET * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) +
+            "% da meta · Eco " + fmtBRL(mtdEco.spend) + " + LF " + fmtBRL(mtdLf.spend)) +
+          kpi("Falta para a meta", fmtBRL(TARGET - mtd),
+            "para " + (32 - TODAY_DAY) + " dias restantes incluindo hoje (" + TODAY_DAY + " a 31/12) · ritmo que a meta permite: ~" + fmtBRL(metaPermite()) + "/dia") +
+          kpi("Ritmo orçado atual", fmtBRL(DATA.ritmo_total) + "/dia",
+            "Eco " + fmtBRL(DATA.ritmo_eco) + "/dia" + (DATA.ritmo_eco === 0 ? " (Eco pausada)" : "") + " · LF " + fmtBRL(DATA.ritmo_lf) + "/dia" + (DATA.ritmo_lf > 0 ? " (só o turbinar Black ativo)" : "") + " · média real dos últimos 7 dias fechados " + fmtBRL(paceReal) + "/dia") +
+          kpi("Projeção de fechamento", fmtBRL(projection),
+            "gasto até " + UPDATED_SHORT + " de hoje + resto de hoje e dias cheios até 31/12 no ritmo orçado de " + fmtBRL(DATA.ritmo_total) + "/dia · " +
+            (over ? fmtBRL(projection - TARGET) + " acima da meta se nada mudar" : "dentro da meta") +
+            " · gasto real varia por dia e pode passar do orçamento diário", over);
+        document.getElementById("progress-label").textContent =
+          fmtBRL(mtd) + " de " + brl0.format(TARGET);
+        var track = document.getElementById("progress-track");
+        track.setAttribute("aria-label", "Gasto " + fmtBRL(mtd) + " de " + brl0.format(TARGET));
+        var fill = document.getElementById("progress-fill");
+        fill.style.width = Math.min(100, mtd / TARGET * 100) + "%";
+        fill.style.background = over ? "var(--amber)" : "linear-gradient(90deg, var(--eco), var(--lf))";
+      }
+
+      function accountCard(tone, name, data, monthSpend, monthLeads) {
+        var color = tone === "eco" ? "var(--eco)" : "var(--lf)";
+        return '<div class="account ' + tone + '">' +
+          '<p class="name" style="color:' + color + '"><span class="swatch ' + tone + '" style="margin:0"></span>' + esc(name) + "</p>" +
+          '<p class="big">' + esc(fmtBRL(data.spend)) + "</p>" +
+          '<p class="meta">' + num.format(data.leads) + " leads" +
+            (data.leads > 0 ? " · " + esc(fmtBRL(data.spend / data.leads)) + " por lead" : "") +
+            (data.clicks === null ? " · cliques — nesta leitura" : " · " + num.format(data.clicks) + " cliques") + "</p>" +
+          '<p class="month">No mês (leitura de ' + UPDATED_SHORT + '): ' + esc(fmtBRL(monthSpend)) + " · " + num.format(monthLeads) + " leads" +
+            (monthLeads > 0 ? " · " + esc(fmtBRL(monthSpend / monthLeads)) + " por lead" : "") + "</p></div>";
+      }
+
+      function followerCard(tone, name, handle, stats, monthStats) {
+        var color = tone === "eco" ? "var(--eco)" : "var(--lf)";
+        var cost = stats.follows === null
+          ? "detalhamento deste período não veio nesta leitura"
+          : stats.costPerFollower !== null
+          ? esc(fmtBRL(stats.costPerFollower)) + " por seguidor (impulso)"
+          : "custo por seguidor — (sem gasto de impulso no período)";
+        var monthCost = monthStats.costPerFollower !== null
+          ? esc(fmtBRL(monthStats.costPerFollower)) + " por seguidor (impulso)"
+          : "custo por seguidor — (sem impulso no mês)";
+        return '<div class="account ' + tone + '">' +
+          '<p class="name" style="color:' + color + '"><span class="swatch ' + tone + '" style="margin:0"></span>' +
+            esc(name) + ' <span class="dim" style="font-weight:600">' + esc(handle) + "</span></p>" +
+          '<p class="big">' + (stats.follows === null ? "—" : num.format(stats.follows)) + ' <span style="font-size:0.875rem;font-weight:600;color:var(--dim)">novos seguidores</span></p>' +
+          '<p class="meta">' + cost +
+            (stats.impulsoSpend === null ? "" : " · gasto de impulso " + esc(fmtBRL(stats.impulsoSpend))) +
+            (stats.leadsCampFollows > 0
+              ? " · " + num.format(stats.leadsCampFollows) + " vieram das campanhas de leads"
+              : "") + "</p>" +
+          '<p class="month">No mês (leitura de ' + UPDATED_SHORT + '): ' + num.format(monthStats.follows) + " novos seguidores · " + monthCost +
+            " · total do perfil — (não disponível nesta leitura)</p></div>";
+      }
+
+      function renderPeriod() {
+        var days = PERIOD_DAYS[state.period];
+        var ecoP = sumRows(ECO_DAILY, days);
+        var lfP = sumRows(LF_DAILY, days);
+        if (state.period === "month") {
+          applyAccountMonth(ecoP, "eco");
+          applyAccountMonth(lfP, "lf");
+        }
+        function addOrNull(a, b) { return a === null || b === null ? null : a + b; }
+        var picked = state.account === "eco" ? ecoP : state.account === "lf" ? lfP : {
+          spend: ecoP.spend + lfP.spend, leads: ecoP.leads + lfP.leads,
+          clicks: addOrNull(ecoP.clicks, lfP.clicks), reach: addOrNull(ecoP.reach, lfP.reach),
+          impressions: addOrNull(ecoP.impressions, lfP.impressions),
+          follows: addOrNull(ecoP.follows, lfP.follows)
+        };
+        var periodNote = state.period === "today" ? " (" + TODAY_DAY + "/12 parcial até " + UPDATED_SHORT + ")"
+          : state.period === "yesterday" ? " (" + (TODAY_DAY - 1) + "/12)"
+          : state.period === "last7d" ? " (últimos 7 dias fechados)" : "";
+        var viewLabel = state.view === "followers" ? "Seguidores" : "Leads";
+        document.getElementById("total-eyebrow").textContent =
+          viewLabel + " · " + PERIOD_LABELS[state.period] + periodNote + " · " +
+          (state.account === "all" ? "Eco + LF" : state.account === "eco" ? "Eco Anúncios" : "LF - Anúncios");
+        document.getElementById("camp-eyebrow").textContent =
+          viewLabel + " · " + PERIOD_LABELS[state.period] + periodNote;
+        document.getElementById("total-title").innerHTML = state.view === "followers"
+          ? 'Seguidores <span class="grad-text">e custo</span>'
+          : 'Total <span class="grad-text">investido</span>';
+        document.getElementById("camp-title").innerHTML = state.view === "followers"
+          ? 'Campanhas <span class="grad-text">por seguidores</span>'
+          : 'Campanhas <span class="grad-text">consolidadas</span>';
+
+        if (state.view === "followers") {
+          var stats = followStats(state.period, state.account);
+          var handles = state.account === "eco" ? "@ecodigitall"
+            : state.account === "lf" ? "@luizfelipe.tp" : "@ecodigitall + @luizfelipe.tp";
+          document.getElementById("period-kpis").innerHTML =
+            kpi("Novos seguidores", picked.follows === null ? "—" : num.format(picked.follows),
+              picked.follows === null
+                ? "seguidores deste período não vieram nesta leitura · veja Este mês"
+                : "atribuídos aos anúncios · " + handles) +
+            kpi("Custo por seguidor",
+              stats.costPerFollower !== null ? fmtBRL(stats.costPerFollower) : "—",
+              stats.costPerFollower !== null
+                ? "base impulso: " + fmtBRL(stats.impulsoSpend) + " ÷ " +
+                  num.format(stats.impulsoFollows) + " seguidores de impulso"
+                : stats.impulsoSpend === null
+                ? "detalhamento deste período não veio nesta leitura"
+                : "sem gasto de impulso no período — seguidores vieram das campanhas de leads") +
+            kpi("Gasto de impulso", stats.impulsoSpend === null ? "—" : fmtBRL(stats.impulsoSpend),
+              stats.impulsoSpend === null
+                ? "detalhamento deste período não veio nesta leitura"
+                : "campanhas de post/perfil no período · " +
+                  num.format(stats.impulsoFollows) + " seguidores de impulso") +
+            kpi("Total de seguidores", "—",
+              "total do perfil não disponível nesta leitura");
+          document.getElementById("view-note").innerHTML =
+            '<p class="view-note"><strong>Como ler:</strong> novos seguidores são os follows do Instagram ' +
+            "atribuídos aos anúncios no período — não é o total do perfil nem o crescimento líquido " +
+            "(não desconta quem deixou de seguir). O <strong>custo por seguidor</strong> usa só a base de impulso: " +
+            "gasto das campanhas de post/perfil ÷ seguidores gerados por elas." +
+            (stats.leadsCampFollows > 0
+              ? " As campanhas de leads também geraram " + num.format(stats.leadsCampFollows) +
+                " seguidores no recorte; o gasto delas não entra nesse custo, porque buscava leads."
+              : "") + "</p>";
+        } else {
+          document.getElementById("period-kpis").innerHTML =
+            kpi("Investido", fmtBRL(picked.spend), PERIOD_LABELS[state.period].toLowerCase()) +
+            kpi("Leads", num.format(picked.leads), "formulários enviados") +
+            kpi("Custo por lead",
+              picked.leads > 0 ? fmtBRL(picked.spend / picked.leads) : "—",
+              picked.leads > 0 ? "investido ÷ leads" : "sem lead no período") +
+            kpi("Cliques", picked.clicks === null ? "—" : num.format(picked.clicks),
+              picked.clicks === null
+                ? "cliques/impressões deste período não vieram nesta leitura"
+                : num.format(picked.impressions) + " impressões");
+          document.getElementById("view-note").innerHTML =
+            '<p class="view-note"><strong>Custo por lead em dezembro:</strong> total ' +
+            esc(fmtBRL(mtd / leadsMonth)) + " · " +
+            '<span class="eco-c" style="font-weight:600">Eco</span> ' + esc(fmtBRL(mtdEco.spend / mtdEco.leads)) + " · " +
+            '<span class="lf-c" style="font-weight:600">LF</span> ' + esc(fmtBRL(mtdLf.spend / mtdLf.leads)) +
+            " — a LF gastou a maior parte em boosts de seguidores, não em campanha de leads.</p>";
+        }
+
+        document.getElementById("split-labels").innerHTML =
+          '<span><span class="swatch eco"></span><span class="eco-c" style="font-weight:600">Eco</span> <strong>' +
+            esc(fmtBRL(ecoP.spend)) + "</strong></span>" +
+          '<span><span class="swatch lf"></span><span class="lf-c" style="font-weight:600">LF</span> <strong>' +
+            esc(fmtBRL(lfP.spend)) + "</strong></span>";
+        var total = ecoP.spend + lfP.spend;
+        document.getElementById("split-track").innerHTML = total > 0
+          ? '<div class="split-eco" style="width:' + (ecoP.spend / total * 100) + '%"></div>' +
+            '<div class="split-lf" style="width:' + (lfP.spend / total * 100) + '%"></div>'
+          : "";
+
+        document.getElementById("accounts").innerHTML = state.view === "followers"
+          ? followerCard("eco", "Eco Anúncios", "@ecodigitall",
+              followStats(state.period, "eco"), followStats("month", "eco")) +
+            followerCard("lf", "LF - Anúncios", "@luizfelipe.tp",
+              followStats(state.period, "lf"), followStats("month", "lf"))
+          : accountCard("eco", "Eco Anúncios", ecoP, mtdEco.spend, mtdEco.leads) +
+            accountCard("lf", "LF - Anúncios", lfP, mtdLf.spend, mtdLf.leads);
+
+        renderCampaigns();
+      }
+
+      function campaignNameHtml(c, inline) {
+        var badges =
+          '<span class="badge ' + (c.leadsObj ? "leads-" + c.account : "impulso") + '">' +
+            (c.leadsObj ? "Leads" : "Impulso") + "</span>" +
+          '<span class="badge acct-' + c.account + '">' + (c.account === "eco" ? "Eco" : "LF") + "</span>" +
+          '<span class="' + (c.active ? "status-active" : "status-paused") + '">● ' +
+            (c.active ? "Ativa" : "Pausada") + "</span>" +
+          (c.budget !== null ? '<span class="dim">' + esc(fmtBRL(c.budget)) + "/dia</span>" : "");
+        return '<span class="camp-name" title="' + esc(c.name) + '">' + esc(c.friendly || c.name) + "</span>" +
+          '<span class="badges">' + badges + "</span>" +
+          (c.friendly ? '<span class="camp-real" title="' + esc(c.name) + '">' + esc(c.name) + "</span>" : "");
+      }
+
+      function renderCampaigns() {
+        var followers = state.view === "followers";
+        var list = CAMPAIGNS[state.period].filter(function (c) {
+          return state.account === "all" || c.account === state.account;
+        }).slice().sort(function (a, b) {
+          return followers
+            ? (b.follows - a.follows) || (b.spend - a.spend)
+            : b.spend - a.spend;
+        });
+        var box = document.getElementById("campaigns");
+        if (!list.length) {
+          box.innerHTML = '<p class="empty">O detalhamento por campanha deste período não veio na leitura de " + UPDATED_LABEL + ". ' +
+            "Use o recorte <strong>Este mês</strong> para gasto, leads e seguidores por campanha em dezembro.</p>";
+          return;
+        }
+        function ctr(c) {
+          return c.impressions && c.clicks !== null ? c.clicks / c.impressions * 100 : null;
+        }
+        function metric(c) { return followers ? c.follows : c.leads; }
+        function cost(c) {
+          var m = metric(c);
+          return m > 0 ? esc(fmtBRL(c.spend / m)) : "—";
+        }
+        var metricLabel = followers ? "Seguidores" : "Leads";
+        var costLabel = followers ? "Custo/seguidor" : "Custo/lead";
+        var rows = list.map(function (c, i) {
+          return "<tr><td class='dim'>" + (i + 1) + "</td><td>" + campaignNameHtml(c) + "</td>" +
+            "<td class='num-r' style='font-weight:600'>" + esc(fmtBRL(c.spend)) + "</td>" +
+            "<td class='num-r'>" + num.format(metric(c)) + "</td>" +
+            "<td class='num-r'>" + cost(c) + "</td>" +
+            "<td class='num-r'>" + (c.impressions === null ? "—" : num.format(c.impressions)) + "</td>" +
+            "<td class='num-r'>" + esc(fmtPct(ctr(c))) + "</td></tr>";
+        }).join("");
+        var cards = list.map(function (c, i) {
+          return '<li class="' + c.account + '"><div class="camp-head"><div style="min-width:0;flex:1">' +
+            '<span class="dim" style="margin-right:0.5rem">' + (i + 1) + ".</span>" + campaignNameHtml(c, true) +
+            '</div><span class="spend">' + esc(fmtBRL(c.spend)) + "</span></div>" +
+            '<dl class="mini-stats">' +
+            "<div><dd>" + num.format(metric(c)) + "</dd><dt>" + metricLabel + "</dt></div>" +
+            "<div><dd>" + cost(c) + "</dd><dt>" + costLabel + "</dt></div>" +
+            "<div><dd>" + (c.impressions === null ? "—" : num.format(c.impressions)) + "</dd><dt>Impressões</dt></div>" +
+            "<div><dd>" + esc(fmtPct(ctr(c))) + "</dd><dt>CTR</dt></div>" +
+            "</dl></li>";
+        }).join("");
+        box.innerHTML =
+          '<div class="table-wrap"><table><thead><tr><th>#</th><th>Campanha</th>' +
+          '<th class="num-r">Investido</th><th class="num-r">' + metricLabel + '</th>' +
+          '<th class="num-r">' + costLabel + '</th>' +
+          '<th class="num-r">Impressões</th><th class="num-r">CTR</th></tr></thead><tbody>' +
+          rows + "</tbody></table></div>" +
+          '<ul class="camp-cards">' + cards + "</ul>" +
+          (followers
+            ? '<p class="note" style="margin-top:0.75rem">Ordenado por novos seguidores. ' +
+              "O custo/seguidor de cada linha é o investido daquela campanha ÷ seguidores dela; " +
+              "nas campanhas de leads esse gasto também buscava leads, então não é custo puro de seguidor. " +
+              "O KPI de custo por seguidor, acima, usa só o gasto de impulso.</p>"
+            : "");
+      }
+
+      function renderChart() {
+        var ecoByDay = {}, lfByDay = {};
+        ECO_DAILY.forEach(function (r) { ecoByDay[r[0]] = r; });
+        LF_DAILY.forEach(function (r) { lfByDay[r[0]] = r; });
+        var points = [];
+        for (var day = 1; day <= 31; day++) {
+          var budget = plannedBudget(day);
+          var eco = ecoByDay[day], lf = lfByDay[day];
+          var future = day > TODAY_DAY, today = day === TODAY_DAY;
+          points.push({
+            day: day, future: future, today: today,
+            ecoReal: future ? 0 : (eco ? eco[1] : 0),
+            lfReal: future ? 0 : (lf ? lf[1] : 0),
+            ecoProj: future ? budget.eco : today ? Math.max(0, budget.eco - (eco ? eco[1] : 0)) : 0,
+            lfProj: future ? budget.lf : today ? Math.max(0, budget.lf - (lf ? lf[1] : 0)) : 0,
+            leads: (eco ? eco[2] : 0) + (lf ? lf[2] : 0),
+            follows: (!eco || !lf || eco[6] === null || lf[6] === null) ? null : (eco[6] || 0) + (lf[6] || 0),
+            note: DAY_NOTES[day] || ""
+          });
+        }
+        var W = 1000, H = 300, padL = 58, padR = 8, padT = 22, padB = 26;
+        var plotW = W - padL - padR, plotH = H - padT - padB;
+        var maxV = 400;
+        var slot = plotW / 31, barW = Math.min(20, slot * 0.68);
+        function y(v) { return padT + plotH - (v / maxV) * plotH; }
+        var svg = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Gráfico de barras do investimento por dia em dezembro, Eco em verde e LF em azul, com projeção até 31/12">';
+        [0, 100, 200, 300, 400].forEach(function (v) {
+          svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y(v) + '" y2="' + y(v) +
+            '" stroke="#243830" stroke-width="1"/>' +
+            '<text x="' + (padL - 8) + '" y="' + (y(v) + 4) + '" text-anchor="end" font-size="11" fill="#9db3a4">' +
+            esc(brl0.format(v)) + "</text>";
+        });
+        points.forEach(function (p, i) {
+          var x = padL + slot * i + (slot - barW) / 2;
+          var base = 0;
+          var segs = [
+            [p.ecoReal, "#b7c98a"], [p.lfReal, "#8fc1f0"],
+            [p.ecoProj, "rgba(183,201,138,0.35)"], [p.lfProj, "rgba(143,193,240,0.35)"]
+          ];
+          segs.forEach(function (s) {
+            if (s[0] <= 0) return;
+            var h = (s[0] / maxV) * plotH;
+            svg += '<rect x="' + x.toFixed(1) + '" y="' + (y(base + s[0])).toFixed(1) +
+              '" width="' + barW.toFixed(1) + '" height="' + h.toFixed(1) + '" fill="' + s[1] + '"/>';
+            base += s[0];
+          });
+          if (p.day % 2 === 1 || p.day === 31) {
+            svg += '<text x="' + (x + barW / 2).toFixed(1) + '" y="' + (H - 8) +
+              '" text-anchor="middle" font-size="11" fill="#9db3a4">' + p.day + "</text>";
+          }
+          svg += '<rect class="hit" data-day="' + p.day + '" x="' + (padL + slot * i).toFixed(1) +
+            '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + plotH +
+            '" fill="transparent" style="cursor:pointer"><title>' +
+            String(p.day).padStart(2, "0") + "/12</title></rect>";
+        });
+        var x20 = padL + slot * 17 + slot / 2;
+        svg += '<line x1="' + x20 + '" x2="' + x20 + '" y1="' + padT + '" y2="' + (padT + plotH) +
+          '" stroke="#f5b544" stroke-width="1" stroke-dasharray="4 4"/>' +
+          '<text x="' + (x20 + 6) + '" y="' + (padT + 4) + '" font-size="11" fill="#f5b544">redução 18/12</text>';
+        svg += "</svg>";
+        var box = document.getElementById("chart-box");
+        var old = box.querySelector("svg"); if (old) old.remove();
+        box.insertAdjacentHTML("afterbegin", svg);
+        var tip = document.getElementById("chart-tip");
+        function showTip(p, evt) {
+          var real = p.ecoReal + p.lfReal, proj = p.ecoProj + p.lfProj;
+          var html = "<strong>" + String(p.day).padStart(2, "0") + "/12" +
+            (p.today ? " · hoje (parcial)" : p.future ? " · projeção" : "") + "</strong>";
+          if (p.future) {
+            html += '<br><span class="dim">Ritmo estimado do dia:</span> <strong>' + esc(fmtBRL(proj)) + "</strong> (" +
+              '<span class="eco-c" style="font-weight:600">Eco</span> ' + esc(fmtBRL(p.ecoProj)) + " + " +
+              '<span class="lf-c" style="font-weight:600">LF</span> ' + esc(fmtBRL(p.lfProj)) + ")";
+          } else {
+            html += "<br><strong>" + esc(fmtBRL(real)) + "</strong> · " +
+              '<span class="eco-c" style="font-weight:600">Eco</span> ' + esc(fmtBRL(p.ecoReal)) + " + " +
+              '<span class="lf-c" style="font-weight:600">LF</span> ' + esc(fmtBRL(p.lfReal)) + " · " +
+              num.format(p.leads) + " leads" +
+              (p.follows === null ? " · novos seguidores — nesta leitura"
+                                  : " · " + num.format(p.follows) + " novos seguidores");
+            if (proj > 0) html += '<br><span class="dim">Estimativa do resto de hoje: ' + esc(fmtBRL(proj)) + "</span>";
+          }
+          if (p.note) html += '<br><span class="dim" style="font-size:0.75rem">' + esc(p.note) + "</span>";
+          tip.innerHTML = html;
+          tip.classList.add("show");
+          var rect = box.getBoundingClientRect();
+          var cx = evt && evt.clientX ? evt.clientX - rect.left : rect.width / 2;
+          var left = Math.min(Math.max(4, cx - 90), Math.max(4, rect.width - 268));
+          tip.style.left = left + "px";
+          tip.style.top = "8px";
+        }
+        box.querySelectorAll(".hit").forEach(function (el) {
+          var p = points[Number(el.getAttribute("data-day")) - 1];
+          el.addEventListener("pointerenter", function (e) { showTip(p, e); });
+          el.addEventListener("pointermove", function (e) { showTip(p, e); });
+          el.addEventListener("click", function (e) { showTip(p, e); });
+        });
+        box.addEventListener("pointerleave", function () { tip.classList.remove("show"); });
+      }
+
+      function renderTimeline() {
+        document.getElementById("timeline").innerHTML = TIMELINE.map(function (e) {
+          var date = e[0], scope = e[1], change = e[2], budget = e[3], who = e[4], planned = e[5];
+          var hasEco = scope.indexOf("Eco") !== -1;
+          var hasLf = scope.indexOf("LF") !== -1;
+          var dotBg = planned ? "var(--bg)"
+            : hasEco && hasLf ? "linear-gradient(135deg, var(--eco) 50%, var(--lf) 50%)"
+            : hasLf ? "var(--lf)" : "var(--eco)";
+          var dotBorder = planned ? "var(--amber)"
+            : hasEco && hasLf ? "transparent" : hasLf ? "var(--lf)" : "var(--eco)";
+          var dateStyle = planned ? "color:var(--amber);font-weight:700"
+            : hasEco && hasLf
+              ? "font-weight:700;background:linear-gradient(90deg,var(--eco),var(--lf));-webkit-background-clip:text;background-clip:text;color:transparent"
+              : "font-weight:700;color:" + (hasLf ? "var(--lf)" : "var(--eco)");
+          return '<li><span class="tl-dot" aria-hidden="true" style="background:' + dotBg +
+            ";border-color:" + dotBorder + '"></span>' +
+            '<p><span style="' + dateStyle + '">' + esc(date) + '</span>' +
+            '<span class="dim" style="margin:0 0.5rem">·</span>' +
+            '<span style="font-weight:600">' + esc(scope) + "</span>" +
+            (planned ? '<span class="planned-badge">Planejado</span>' : "") + "</p>" +
+            '<p class="tl-change">' + esc(change) + "</p>" +
+            '<p class="tl-meta">' + esc(budget) + " · " + esc(who) + "</p></li>";
+        }).join("");
+      }
+
+      function wireFilter(id, key) {
+        var group = document.getElementById(id);
+        group.querySelectorAll("button").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            group.querySelectorAll("button").forEach(function (b) {
+              b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+            });
+            state[key] = btn.getAttribute("data-value");
+            renderPeriod();
+          });
+        });
+      }
+
+      wireFilter("view-filter", "view");
+      wireFilter("account-filter", "account");
+      wireFilter("period-filter", "period");
+      function renderAll() {
+        document.getElementById("updated-line").innerHTML =
+          "Atualizado em <strong>" + esc(UPDATED_LABEL) + "</strong> (Recife) · números lidos na Meta nessa hora · atualiza a cada 30 minutos";
+        document.getElementById("footer-updated").textContent = UPDATED_LABEL;
+        document.getElementById("status-note").textContent =
+          "Eco pausada (FORMS e MQL; TOP CRIATIVOS pausada aguardando decisão) · LF PDV pausada por decisão de Pedro (orçamento guardado R$ 100,00/dia; baixar antes de qualquer reativação) · único turbinar ativo na LF: Post Black a " + fmtBRL(DATA.ritmo_lf) + "/dia";
+        renderTicker(); renderPlan(); renderPeriod(); renderChart(); renderTimeline();
+      }
+      function loadData() {
+        fetch("data.json?t=" + Date.now()).then(function (r) { return r.json(); }).then(function (d) {
+          DATA = d; ECO_DAILY = d.eco_daily; LF_DAILY = d.lf_daily;
+          TODAY_DAY = d.hoje; TARGET = d.meta; CAMPAIGNS = d.campanhas; ACCOUNT_MONTH = d.conta_mes;
+          var dt = new Date(d.atualizado_em);
+          UPDATED_LABEL = dt.toLocaleDateString("pt-BR") + " às " + dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          UPDATED_SHORT = dt.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
+          computeDerived(); renderAll();
+        }).catch(function () {
+          document.getElementById("updated-line").textContent = "Não consegui carregar os números agora; tentando de novo em instantes.";
+        });
+      }
+      loadData();
+      setInterval(loadData, 5 * 60 * 1000);
+    </script>
+  </body>
+</html>
