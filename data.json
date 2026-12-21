@@ -1,14 +1,267 @@
 {
-  "atualizado_em": "2026-12-21T14:16:37.452662-03:00",
+  "atualizado_em": "2026-12-21T14:21:40.125936-03:00",
   "eco": 2275.7,
-  "lf": 2323.14,
-  "total": 4598.84,
-  "folga": 401.16,
+  "lf": 2323.2,
+  "total": 4598.9,
+  "folga": 401.1,
   "projecao": 4955.46,
   "leads_eco": 162,
   "leads_lf": 36,
   "ritmo_eco": 0.0,
   "ritmo_lf": 35.0,
   "ritmo_total": 35.0,
-  "meta": 5000
+  "meta": 5000,
+  "dias": [
+    {
+      "dia": 1,
+      "eco": 264.98,
+      "lf": 109.2,
+      "leads_eco": 2,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 2,
+      "eco": 148.67,
+      "lf": 130.22,
+      "leads_eco": 11,
+      "leads_lf": 1,
+      "tipo": "Real"
+    },
+    {
+      "dia": 3,
+      "eco": 136.98,
+      "lf": 129.47,
+      "leads_eco": 5,
+      "leads_lf": 5,
+      "tipo": "Real"
+    },
+    {
+      "dia": 4,
+      "eco": 83.61,
+      "lf": 182.27,
+      "leads_eco": 6,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 5,
+      "eco": 75.65,
+      "lf": 134.78,
+      "leads_eco": 4,
+      "leads_lf": 1,
+      "tipo": "Real"
+    },
+    {
+      "dia": 6,
+      "eco": 127.81,
+      "lf": 34.56,
+      "leads_eco": 4,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 7,
+      "eco": 94.82,
+      "lf": 167.17,
+      "leads_eco": 5,
+      "leads_lf": 1,
+      "tipo": "Real"
+    },
+    {
+      "dia": 8,
+      "eco": 17.55,
+      "lf": 8.53,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 9,
+      "eco": 116.07,
+      "lf": 107.32,
+      "leads_eco": 3,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 10,
+      "eco": 121.52,
+      "lf": 149.06,
+      "leads_eco": 10,
+      "leads_lf": 3,
+      "tipo": "Real"
+    },
+    {
+      "dia": 11,
+      "eco": 124.57,
+      "lf": 161.48,
+      "leads_eco": 5,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 12,
+      "eco": 137.97,
+      "lf": 145.66,
+      "leads_eco": 2,
+      "leads_lf": 6,
+      "tipo": "Real"
+    },
+    {
+      "dia": 13,
+      "eco": 166.73,
+      "lf": 138.33,
+      "leads_eco": 5,
+      "leads_lf": 6,
+      "tipo": "Real"
+    },
+    {
+      "dia": 14,
+      "eco": 105.97,
+      "lf": 108.12,
+      "leads_eco": 15,
+      "leads_lf": 5,
+      "tipo": "Real"
+    },
+    {
+      "dia": 15,
+      "eco": 132.96,
+      "lf": 110.59,
+      "leads_eco": 15,
+      "leads_lf": 5,
+      "tipo": "Real"
+    },
+    {
+      "dia": 16,
+      "eco": 150.17,
+      "lf": 185.09,
+      "leads_eco": 9,
+      "leads_lf": 3,
+      "tipo": "Real"
+    },
+    {
+      "dia": 17,
+      "eco": 137.26,
+      "lf": 36.4,
+      "leads_eco": 54,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 18,
+      "eco": 66.63,
+      "lf": 94.42,
+      "leads_eco": 7,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 19,
+      "eco": 29.73,
+      "lf": 97.12,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 20,
+      "eco": 30.14,
+      "lf": 70.88,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Real"
+    },
+    {
+      "dia": 21,
+      "eco": 5.91,
+      "lf": 22.53,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Real (parcial)"
+    },
+    {
+      "dia": 22,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 23,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 24,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 25,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 26,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 27,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 28,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 29,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 30,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    },
+    {
+      "dia": 31,
+      "eco": 0,
+      "lf": 35,
+      "leads_eco": 0,
+      "leads_lf": 0,
+      "tipo": "Projeção"
+    }
+  ],
+  "seguidores_eco": 66,
+  "seguidores_lf": 1268,
+  "seguidores_total": 1334
 }
