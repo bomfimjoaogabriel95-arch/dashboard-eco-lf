@@ -1,0 +1,15 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard Eco + LF</title>
+<style>body{font-family:system-ui,sans-serif;background:#101408;color:#f2f5e9;margin:0;padding:24px}h1{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:#1b2110;border:1px solid #39451f;border-radius:14px;padding:16px}.eco{border-top:4px solid #b7c98a}.lf{border-top:4px solid #8fc1f0}.v{font-size:26px;font-weight:700}.l{opacity:.75;font-size:13px}.bar{height:14px;background:#2a3319;border-radius:8px;overflow:hidden;display:flex;margin:16px 0}.bar .e{background:#b7c98a}.bar .f{background:#8fc1f0}small{opacity:.7}</style></head>
+<body><h1>Dashboard Eco + LF · dezembro</h1><div class="bar"><div class="e" id="be"></div><div class="f" id="bf"></div></div>
+<div class="grid" id="g"></div><p><small id="u"></small></p>
+<script>
+const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+async function load(){const d=await (await fetch('data.json?t='+Date.now())).json();
+document.getElementById('be').style.width=(d.eco/d.meta*100)+'%';
+document.getElementById('bf').style.width=(d.lf/d.meta*100)+'%';
+const cards=[['Gasto total',brl(d.total),'eco'],['Eco',brl(d.eco)+' · '+d.leads_eco+' leads','eco'],['LF',brl(d.lf)+' · '+d.leads_lf+' leads','lf'],['Folga até R$ 5.000',brl(d.folga),''],['Projeção de fechamento',brl(d.projecao),''],['Ritmo orçado',brl(d.ritmo_total)+'/dia','']];
+document.getElementById('g').innerHTML=cards.map(c=>`<div class="card ${c[2]}"><div class="l">${c[0]}</div><div class="v">${c[1]}</div></div>`).join('');
+document.getElementById('u').textContent='Atualizado em '+new Date(d.atualizado_em).toLocaleString('pt-BR');}
+load();setInterval(load,5*60*1000);
+</script></body></html>
