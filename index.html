@@ -1,15 +1,40 @@
 <!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard Eco + LF</title>
-<style>body{font-family:system-ui,sans-serif;background:#101408;color:#f2f5e9;margin:0;padding:24px}h1{font-size:22px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}.card{background:#1b2110;border:1px solid #39451f;border-radius:14px;padding:16px}.eco{border-top:4px solid #b7c98a}.lf{border-top:4px solid #8fc1f0}.v{font-size:26px;font-weight:700}.l{opacity:.75;font-size:13px}.bar{height:14px;background:#2a3319;border-radius:8px;overflow:hidden;display:flex;margin:16px 0}.bar .e{background:#b7c98a}.bar .f{background:#8fc1f0}small{opacity:.7}</style></head>
-<body><h1>Dashboard Eco + LF · dezembro</h1><div class="bar"><div class="e" id="be"></div><div class="f" id="bf"></div></div>
-<div class="grid" id="g"></div><p><small id="u"></small></p>
+<style>
+:root{--eco:#b7c98a;--lf:#8fc1f0}*{box-sizing:border-box}body{font-family:system-ui,sans-serif;background:#101408;color:#f2f5e9;margin:0;padding:24px;max-width:1200px;margin:auto}
+h1{font-size:24px;margin:0 0 4px}.sub{opacity:.7;font-size:13px;margin-bottom:18px}
+.tabs{display:flex;gap:8px;margin:16px 0}.tabs button{background:#1b2110;color:#f2f5e9;border:1px solid #39451f;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:14px}
+.tabs button.on{background:var(--eco);color:#101408;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.card{background:#1b2110;border:1px solid #39451f;border-radius:14px;padding:16px}.card.eco{border-top:4px solid var(--eco)}.card.lf{border-top:4px solid var(--lf)}
+.v{font-size:25px;font-weight:700}.l{opacity:.75;font-size:13px}
+.bar{height:16px;background:#2a3319;border-radius:8px;overflow:hidden;display:flex}.bar .e{background:var(--eco)}.bar .f{background:var(--lf)}
+.chart{display:flex;align-items:flex-end;gap:3px;height:220px;margin-top:24px;border-bottom:1px solid #39451f;padding-top:10px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.col .e{background:var(--eco)}.col .f{background:var(--lf)}
+.col.proj{opacity:.35}.days{display:flex;gap:3px}.days span{flex:1;text-align:center;font-size:10px;opacity:.6}
+.legend{font-size:13px;opacity:.85;margin-top:10px}.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 5px 0 14px}
+h2{font-size:17px;margin:28px 0 6px}small{opacity:.7}
+</style></head><body>
+<h1>Dashboard Eco + LF · dezembro</h1><div class="sub" id="u"></div>
+<div class="bar"><div class="e" id="be"></div><div class="f" id="bf"></div></div>
+<div class="tabs"><button data-t="geral" class="on">Visão geral</button><button data-t="leads">Leads</button><button data-t="seg">Seguidores</button></div>
+<div id="view"></div>
 <script>
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
-async function load(){const d=await (await fetch('data.json?t='+Date.now())).json();
-document.getElementById('be').style.width=(d.eco/d.meta*100)+'%';
-document.getElementById('bf').style.width=(d.lf/d.meta*100)+'%';
-const cards=[['Gasto total',brl(d.total),'eco'],['Eco',brl(d.eco)+' · '+d.leads_eco+' leads','eco'],['LF',brl(d.lf)+' · '+d.leads_lf+' leads','lf'],['Folga até R$ 5.000',brl(d.folga),''],['Projeção de fechamento',brl(d.projecao),''],['Ritmo orçado',brl(d.ritmo_total)+'/dia','']];
-document.getElementById('g').innerHTML=cards.map(c=>`<div class="card ${c[2]}"><div class="l">${c[0]}</div><div class="v">${c[1]}</div></div>`).join('');
-document.getElementById('u').textContent='Atualizado em '+new Date(d.atualizado_em).toLocaleString('pt-BR');}
+let D=null,tab='geral';
+const card=(l,v,c='')=>`<div class="card ${c}"><div class="l">${l}</div><div class="v">${v}</div></div>`;
+function chart(rows,max,fmt){return `<div class="chart">${rows.map(r=>`<div class="col ${r.proj?'proj':''}" title="${r.title}"><div class="f" style="height:${r.lf/max*100}%"></div><div class="e" style="height:${r.eco/max*100}%"></div></div>`).join('')}</div><div class="days">${rows.map(r=>`<span>${r.dia}</span>`).join('')}</div><div class="legend"><span class="dot" style="background:var(--eco)"></span>Eco<span class="dot" style="background:var(--lf)"></span>LF · barras claras = projeção</div>`}
+function render(){const d=D;let h='';
+ if(tab==='geral'){h=`<div class="grid">${card('Gasto total',brl(d.total))}${card('Eco',brl(d.eco),'eco')}${card('LF',brl(d.lf),'lf')}${card('Folga até R$ 5.000',brl(d.folga))}${card('Projeção de fechamento',brl(d.projecao))}${card('Ritmo orçado',brl(d.ritmo_total)+'/dia')}</div><h2>Gasto por dia</h2>`+
+  chart(d.dias.map(x=>({dia:x.dia,eco:x.eco,lf:x.lf,proj:x.tipo==='Projeção',title:`${x.dia}/12 Eco ${brl(x.eco)} LF ${brl(x.lf)}`})),Math.max(...d.dias.map(x=>x.eco+x.lf)));}
+ if(tab==='leads'){const tot=d.leads_eco+d.leads_lf;h=`<div class="grid">${card('Leads no mês',tot)}${card('Eco',d.leads_eco+' leads','eco')}${card('LF',d.leads_lf+' leads','lf')}${card('Custo por lead Eco',brl(d.eco/d.leads_eco),'eco')}${card('Custo por lead LF',brl(d.lf/d.leads_lf),'lf')}${card('Custo por lead geral',brl(d.total/tot))}</div><h2>Leads por dia</h2>`+
+  chart(d.dias.filter(x=>x.tipo!=='Projeção').map(x=>({dia:x.dia,eco:x.leads_eco,lf:x.leads_lf,title:`${x.dia}/12 Eco ${x.leads_eco} LF ${x.leads_lf}`})),Math.max(1,...d.dias.map(x=>x.leads_eco+x.leads_lf)));}
+ if(tab==='seg'){h=`<div class="grid">${card('Novos seguidores (anúncios)',d.seguidores_total.toLocaleString('pt-BR'))}${card('Eco @ecodigitall',d.seguidores_eco,'eco')}${card('LF @luizfelipe.tp',d.seguidores_lf.toLocaleString('pt-BR'),'lf')}</div><p><small>Seguidores novos atribuídos aos anúncios em dezembro. Total de seguidores do perfil não está disponível nesta leitura.</small></p>`;}
+ document.getElementById('view').innerHTML=h;}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));render()});
+async function load(){D=await (await fetch('data.json?t='+Date.now())).json();
+ document.getElementById('be').style.width=(D.eco/D.meta*100)+'%';document.getElementById('bf').style.width=(D.lf/D.meta*100)+'%';
+ document.getElementById('u').textContent='Meta de dezembro: R$ 5.000 · Atualizado em '+new Date(D.atualizado_em).toLocaleString('pt-BR')+' · atualiza a cada 30 minutos';
+ render();}
 load();setInterval(load,5*60*1000);
 </script></body></html>
