@@ -1,10 +1,10 @@
 {
-  "atualizado_em": "2026-12-22T00:00:36.784945-03:00",
+  "atualizado_em": "2026-12-22T00:30:31.647648-03:00",
   "eco": 2275.7,
-  "lf": 2340.23,
-  "total": 4615.93,
-  "folga": 384.07,
-  "projecao": 4965.93,
+  "lf": 2340.67,
+  "total": 4616.37,
+  "folga": 383.63,
+  "projecao": 4966.14,
   "leads_eco": 162,
   "leads_lf": 36,
   "ritmo_eco": 0.0,
@@ -175,7 +175,7 @@
     {
       "dia": 21,
       "eco": 5.91,
-      "lf": 39.56,
+      "lf": 39.77,
       "leads_eco": 0,
       "leads_lf": 0,
       "tipo": "Real"
@@ -183,7 +183,7 @@
     {
       "dia": 22,
       "eco": 0,
-      "lf": 0,
+      "lf": 0.23,
       "leads_eco": 0,
       "leads_lf": 0,
       "tipo": "Real (parcial)"
@@ -262,8 +262,8 @@
     }
   ],
   "seguidores_eco": 66,
-  "seguidores_lf": 1291,
-  "seguidores_total": 1357,
+  "seguidores_lf": 1293,
+  "seguidores_total": 1359,
   "hoje": 22,
   "eco_daily": [
     [
@@ -639,12 +639,21 @@
     ],
     [
       21,
-      39.76,
+      39.77,
       0,
       43,
-      531,
-      581,
-      44
+      543,
+      582,
+      45
+    ],
+    [
+      22,
+      0.23,
+      0,
+      1,
+      2,
+      6,
+      1
     ]
   ],
   "conta_mes": {
@@ -656,11 +665,11 @@
       "follows": 66
     },
     "lf": {
-      "spend": 2340.43,
+      "spend": 2340.67,
       "leads": 36,
-      "impressions": 80810,
-      "clicks": 3770,
-      "follows": 1291
+      "impressions": 80817,
+      "clicks": 3771,
+      "follows": 1293
     }
   },
   "campanhas": {
@@ -763,11 +772,11 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 688.55,
+        "spend": 688.79,
         "leads": 0,
-        "impressions": 8942,
-        "clicks": 925,
-        "follows": 891
+        "impressions": 8949,
+        "clicks": 926,
+        "follows": 893
       },
       {
         "account": "lf",
@@ -900,7 +909,21 @@
         "follows": 1
       }
     ],
-    "today": [],
+    "today": [
+      {
+        "account": "lf",
+        "friendly": "LF · Post Black",
+        "name": "Post do Instagram: A Black é amanhã e nesses...",
+        "leadsObj": false,
+        "active": true,
+        "budget": 35.0,
+        "spend": 0.23,
+        "leads": 0,
+        "impressions": 6,
+        "clicks": 1,
+        "follows": 1
+      }
+    ],
     "yesterday": [
       {
         "account": "eco",
@@ -922,11 +945,11 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 39.19,
+        "spend": 39.2,
         "leads": 0,
-        "impressions": 449,
+        "impressions": 450,
         "clicks": 40,
-        "follows": 43
+        "follows": 44
       },
       {
         "account": "lf",
@@ -1002,11 +1025,11 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 233.78,
+        "spend": 233.79,
         "leads": 0,
-        "impressions": 2734,
+        "impressions": 2735,
         "clicks": 252,
-        "follows": 256
+        "follows": 257
       },
       {
         "account": "lf",
