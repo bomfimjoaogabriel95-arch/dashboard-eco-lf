@@ -1,10 +1,10 @@
 {
-  "atualizado_em": "2026-12-22T21:30:33.072206-03:00",
+  "atualizado_em": "2026-12-22T22:00:32.511840-03:00",
   "eco": 2275.7,
-  "lf": 2375.23,
-  "total": 4650.93,
-  "folga": 349.07,
-  "projecao": 4966.14,
+  "lf": 2376.1,
+  "total": 4651.8,
+  "folga": 348.2,
+  "projecao": 4966.8,
   "leads_eco": 162,
   "leads_lf": 36,
   "ritmo_eco": 0.0,
@@ -183,7 +183,7 @@
     {
       "dia": 22,
       "eco": 0,
-      "lf": 34.79,
+      "lf": 35.66,
       "leads_eco": 0,
       "leads_lf": 0,
       "tipo": "Real (parcial)"
@@ -262,8 +262,8 @@
     }
   ],
   "seguidores_eco": 66,
-  "seguidores_lf": 1339,
-  "seguidores_total": 1405,
+  "seguidores_lf": 1340,
+  "seguidores_total": 1406,
   "hoje": 22,
   "eco_daily": [
     [
@@ -648,12 +648,12 @@
     ],
     [
       22,
-      34.79,
+      35.66,
       0,
-      49,
-      409,
-      439,
-      47
+      50,
+      425,
+      451,
+      48
     ]
   ],
   "conta_mes": {
@@ -665,11 +665,11 @@
       "follows": 66
     },
     "lf": {
-      "spend": 2375.23,
+      "spend": 2376.1,
       "leads": 36,
-      "impressions": 81250,
-      "clicks": 3819,
-      "follows": 1339
+      "impressions": 81262,
+      "clicks": 3820,
+      "follows": 1340
     }
   },
   "campanhas": {
@@ -772,11 +772,11 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 723.35,
+        "spend": 724.22,
         "leads": 0,
-        "impressions": 9382,
-        "clicks": 974,
-        "follows": 939
+        "impressions": 9394,
+        "clicks": 975,
+        "follows": 940
       },
       {
         "account": "lf",
@@ -917,11 +917,11 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 34.79,
+        "spend": 35.66,
         "leads": 0,
-        "impressions": 439,
-        "clicks": 49,
-        "follows": 47
+        "impressions": 451,
+        "clicks": 50,
+        "follows": 48
       }
     ],
     "yesterday": [
