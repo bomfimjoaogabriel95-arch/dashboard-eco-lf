@@ -27,8 +27,8 @@ ACCOUNTS = {
     "eco": "act_1915790975429781",
     "lf": "act_207142644720381",
 }
-QUALITY_LEAD_ACTION = "offsite_lead_add_20_s_calls"
 FORM_LEAD_ACTION = "onsite_conversion.lead_grouped"
+PIXEL_LEAD_ACTION = "offsite_conversion.fb_pixel_lead"
 
 
 def graph_get(token: str, path: str, params: dict[str, Any] | None = None) -> dict[str, Any]:
@@ -77,16 +77,14 @@ def selected_result_action(adset: dict[str, Any]) -> str | None:
     promoted = adset.get("promoted_object") or {}
     destination = adset.get("destination_type")
 
-    if goal == "LEAD_GENERATION" and promoted.get("page_id"):
+    if goal in {"LEAD_GENERATION", "QUALITY_LEAD"} and promoted.get("page_id"):
         return FORM_LEAD_ACTION
-    if goal == "QUALITY_LEAD" and promoted.get("page_id"):
-        return QUALITY_LEAD_ACTION
     if (
         goal == "OFFSITE_CONVERSIONS"
         and promoted.get("pixel_id")
         and promoted.get("custom_event_type") == "LEAD"
     ):
-        return QUALITY_LEAD_ACTION
+        return PIXEL_LEAD_ACTION
 
     # Non-lead objectives, including follower boosts, are deliberately excluded.
     if goal in {"LEAD_GENERATION", "QUALITY_LEAD", "OFFSITE_CONVERSIONS"} and destination == "ON_AD":
