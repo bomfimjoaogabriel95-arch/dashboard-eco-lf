@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-23T04:00:31.328466-03:00",
+  "atualizado_em": "2026-12-23T04:30:34.947959-03:00",
   "eco": 2275.7,
   "lf": 2381.64,
   "total": 4657.34,
@@ -657,11 +657,11 @@
     ],
     [
       23,
-      1.64,
+      1.78,
       0,
       4,
-      28,
-      28,
+      29,
+      30,
       3
     ]
   ],
@@ -674,9 +674,9 @@
       "follows": 66
     },
     "lf": {
-      "spend": 2381.64,
+      "spend": 2381.78,
       "leads": 36,
-      "impressions": 81360,
+      "impressions": 81362,
       "clicks": 3829,
       "follows": 1349
     }
@@ -781,9 +781,9 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 729.76,
+        "spend": 729.9,
         "leads": 0,
-        "impressions": 9492,
+        "impressions": 9494,
         "clicks": 984,
         "follows": 949
       },
@@ -926,9 +926,9 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 1.64,
+        "spend": 1.78,
         "leads": 0,
-        "impressions": 28,
+        "impressions": 30,
         "clicks": 4,
         "follows": 3
       }
