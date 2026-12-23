@@ -1,9 +1,9 @@
 {
-  "atualizado_em": "2026-12-23T08:30:31.654026-03:00",
+  "atualizado_em": "2026-12-23T09:00:32.163091-03:00",
   "eco": 2275.7,
-  "lf": 2383.99,
-  "total": 4659.69,
-  "folga": 340.31,
+  "lf": 2384.48,
+  "total": 4660.18,
+  "folga": 339.82,
   "projecao": 4970.7,
   "leads_eco": 162,
   "leads_lf": 36,
@@ -191,7 +191,7 @@
     {
       "dia": 23,
       "eco": 0,
-      "lf": 3.99,
+      "lf": 4.48,
       "leads_eco": 0,
       "leads_lf": 0,
       "tipo": "Real (parcial)"
@@ -657,11 +657,11 @@
     ],
     [
       23,
-      4.0,
+      4.48,
       0,
-      7,
-      62,
-      66,
+      8,
+      69,
+      72,
       7
     ]
   ],
@@ -674,10 +674,10 @@
       "follows": 66
     },
     "lf": {
-      "spend": 2384.0,
+      "spend": 2384.48,
       "leads": 36,
-      "impressions": 81398,
-      "clicks": 3832,
+      "impressions": 81404,
+      "clicks": 3833,
       "follows": 1353
     }
   },
@@ -781,10 +781,10 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 732.12,
+        "spend": 732.6,
         "leads": 0,
-        "impressions": 9530,
-        "clicks": 987,
+        "impressions": 9536,
+        "clicks": 988,
         "follows": 953
       },
       {
@@ -926,10 +926,10 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 4.0,
+        "spend": 4.48,
         "leads": 0,
-        "impressions": 66,
-        "clicks": 7,
+        "impressions": 72,
+        "clicks": 8,
         "follows": 7
       }
     ],
