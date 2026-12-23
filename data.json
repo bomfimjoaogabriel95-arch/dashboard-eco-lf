@@ -1,10 +1,10 @@
 {
-  "atualizado_em": "2026-12-22T23:30:37.782055-03:00",
+  "atualizado_em": "2026-12-23T00:00:33.660978-03:00",
   "eco": 2275.7,
-  "lf": 2378.87,
-  "total": 4654.57,
-  "folga": 345.43,
-  "projecao": 4969.57,
+  "lf": 2379.45,
+  "total": 4655.15,
+  "folga": 344.85,
+  "projecao": 4970.15,
   "leads_eco": 162,
   "leads_lf": 36,
   "ritmo_eco": 0.0,
@@ -183,18 +183,18 @@
     {
       "dia": 22,
       "eco": 0,
-      "lf": 38.43,
+      "lf": 39.01,
       "leads_eco": 0,
       "leads_lf": 0,
-      "tipo": "Real (parcial)"
+      "tipo": "Real"
     },
     {
       "dia": 23,
       "eco": 0,
-      "lf": 35,
+      "lf": 0,
       "leads_eco": 0,
       "leads_lf": 0,
-      "tipo": "Projeção"
+      "tipo": "Real (parcial)"
     },
     {
       "dia": 24,
@@ -262,9 +262,9 @@
     }
   ],
   "seguidores_eco": 66,
-  "seguidores_lf": 1345,
-  "seguidores_total": 1411,
-  "hoje": 22,
+  "seguidores_lf": 1346,
+  "seguidores_total": 1412,
+  "hoje": 23,
   "eco_daily": [
     [
       1,
@@ -648,12 +648,12 @@
     ],
     [
       22,
-      38.43,
+      39.01,
       0,
-      54,
-      469,
-      506,
-      53
+      55,
+      485,
+      519,
+      54
     ]
   ],
   "conta_mes": {
@@ -665,11 +665,11 @@
       "follows": 66
     },
     "lf": {
-      "spend": 2378.87,
+      "spend": 2379.45,
       "leads": 36,
-      "impressions": 81317,
-      "clicks": 3824,
-      "follows": 1345
+      "impressions": 81330,
+      "clicks": 3825,
+      "follows": 1346
     }
   },
   "campanhas": {
@@ -772,11 +772,11 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 726.99,
+        "spend": 727.57,
         "leads": 0,
-        "impressions": 9449,
-        "clicks": 979,
-        "follows": 944
+        "impressions": 9462,
+        "clicks": 980,
+        "follows": 946
       },
       {
         "account": "lf",
@@ -909,73 +909,20 @@
         "follows": 1
       }
     ],
-    "today": [
-      {
-        "account": "lf",
-        "friendly": "LF · Post Black",
-        "name": "Post do Instagram: A Black é amanhã e nesses...",
-        "leadsObj": false,
-        "active": true,
-        "budget": 35.0,
-        "spend": 38.43,
-        "leads": 0,
-        "impressions": 506,
-        "clicks": 54,
-        "follows": 52
-      }
-    ],
+    "today": [],
     "yesterday": [
       {
-        "account": "eco",
-        "friendly": "Eco · FORMS-NATIVO",
-        "name": "Venda | [LEADS] [ABERTO] [FORMS-NATIVO]",
-        "leadsObj": true,
-        "active": false,
-        "budget": 28.95,
-        "spend": 5.91,
-        "leads": 0,
-        "impressions": 402,
-        "clicks": 8,
-        "follows": 0
-      },
-      {
         "account": "lf",
         "friendly": "LF · Post Black",
         "name": "Post do Instagram: A Black é amanhã e nesses...",
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 39.2,
+        "spend": 39.01,
         "leads": 0,
-        "impressions": 450,
-        "clicks": 40,
-        "follows": 44
-      },
-      {
-        "account": "lf",
-        "friendly": null,
-        "name": "Post do Instagram: Saiba escolher corretamente...",
-        "leadsObj": false,
-        "active": false,
-        "budget": 15.0,
-        "spend": 0.09,
-        "leads": 0,
-        "impressions": 20,
-        "clicks": 2,
-        "follows": 1
-      },
-      {
-        "account": "lf",
-        "friendly": null,
-        "name": "Post do Instagram: Inauguração e qualquer evento...",
-        "leadsObj": false,
-        "active": false,
-        "budget": 15.0,
-        "spend": 0.48,
-        "leads": 0,
-        "impressions": 112,
-        "clicks": 1,
-        "follows": 0
+        "impressions": 519,
+        "clicks": 55,
+        "follows": 54
       }
     ],
     "last7d": [
@@ -986,11 +933,11 @@
         "leadsObj": true,
         "active": false,
         "budget": 28.95,
-        "spend": 413.45,
-        "leads": 42,
-        "impressions": 20667,
-        "clicks": 390,
-        "follows": 14
+        "spend": 315.35,
+        "leads": 34,
+        "impressions": 16416,
+        "clicks": 322,
+        "follows": 12
       },
       {
         "account": "eco",
@@ -999,11 +946,11 @@
         "leadsObj": true,
         "active": false,
         "budget": 23.16,
-        "spend": 139.35,
-        "leads": 43,
-        "impressions": 3644,
-        "clicks": 60,
-        "follows": 4
+        "spend": 104.49,
+        "leads": 36,
+        "impressions": 2763,
+        "clicks": 42,
+        "follows": 2
       },
       {
         "account": "lf",
@@ -1012,11 +959,11 @@
         "leadsObj": true,
         "active": false,
         "budget": 100.0,
-        "spend": 209.16,
-        "leads": 8,
-        "impressions": 7756,
-        "clicks": 103,
-        "follows": 7
+        "spend": 98.57,
+        "leads": 3,
+        "impressions": 3823,
+        "clicks": 44,
+        "follows": 2
       },
       {
         "account": "lf",
@@ -1025,11 +972,11 @@
         "leadsObj": false,
         "active": true,
         "budget": 35.0,
-        "spend": 233.79,
+        "spend": 272.8,
         "leads": 0,
-        "impressions": 2735,
-        "clicks": 252,
-        "follows": 257
+        "impressions": 3254,
+        "clicks": 307,
+        "follows": 311
       },
       {
         "account": "lf",
