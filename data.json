@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2026-12-26T14:30:39.732362-03:00",
+  "atualizado_em": "2026-12-26T14:32:06.663324-03:00",
   "eco": 2275.7,
   "lf": 2500.29,
   "total": 4775.99,
@@ -16,7 +16,7 @@
       "dia": 1,
       "eco": 264.98,
       "lf": 109.2,
-      "leads_eco": 0,
+      "leads_eco": 2,
       "leads_lf": 0,
       "tipo": "Real"
     },
@@ -24,23 +24,23 @@
       "dia": 2,
       "eco": 148.67,
       "lf": 130.22,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 6,
+      "leads_lf": 1,
       "tipo": "Real"
     },
     {
       "dia": 3,
       "eco": 136.98,
       "lf": 129.47,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 3,
+      "leads_lf": 5,
       "tipo": "Real"
     },
     {
       "dia": 4,
       "eco": 83.61,
       "lf": 182.27,
-      "leads_eco": 0,
+      "leads_eco": 4,
       "leads_lf": 0,
       "tipo": "Real"
     },
@@ -48,15 +48,15 @@
       "dia": 5,
       "eco": 75.65,
       "lf": 134.78,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 2,
+      "leads_lf": 1,
       "tipo": "Real"
     },
     {
       "dia": 6,
       "eco": 127.81,
       "lf": 34.56,
-      "leads_eco": 0,
+      "leads_eco": 3,
       "leads_lf": 0,
       "tipo": "Real"
     },
@@ -64,8 +64,8 @@
       "dia": 7,
       "eco": 94.82,
       "lf": 167.17,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 3,
+      "leads_lf": 1,
       "tipo": "Real"
     },
     {
@@ -80,7 +80,7 @@
       "dia": 9,
       "eco": 116.07,
       "lf": 107.32,
-      "leads_eco": 0,
+      "leads_eco": 3,
       "leads_lf": 0,
       "tipo": "Real"
     },
@@ -88,15 +88,15 @@
       "dia": 10,
       "eco": 121.52,
       "lf": 149.06,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 6,
+      "leads_lf": 2,
       "tipo": "Real"
     },
     {
       "dia": 11,
       "eco": 124.57,
       "lf": 161.48,
-      "leads_eco": 0,
+      "leads_eco": 2,
       "leads_lf": 0,
       "tipo": "Real"
     },
@@ -104,47 +104,47 @@
       "dia": 12,
       "eco": 137.97,
       "lf": 145.66,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 2,
+      "leads_lf": 3,
       "tipo": "Real"
     },
     {
       "dia": 13,
       "eco": 166.73,
       "lf": 138.33,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 4,
+      "leads_lf": 3,
       "tipo": "Real"
     },
     {
       "dia": 14,
       "eco": 105.97,
       "lf": 108.12,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 6,
+      "leads_lf": 3,
       "tipo": "Real"
     },
     {
       "dia": 15,
       "eco": 132.96,
       "lf": 110.59,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 5,
+      "leads_lf": 3,
       "tipo": "Real"
     },
     {
       "dia": 16,
       "eco": 150.17,
       "lf": 185.09,
-      "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_eco": 5,
+      "leads_lf": 1,
       "tipo": "Real"
     },
     {
       "dia": 17,
       "eco": 137.26,
       "lf": 36.4,
-      "leads_eco": 0,
+      "leads_eco": 6,
       "leads_lf": 0,
       "tipo": "Real"
     },
@@ -152,7 +152,7 @@
       "dia": 18,
       "eco": 66.63,
       "lf": 94.42,
-      "leads_eco": 0,
+      "leads_eco": 4,
       "leads_lf": 0,
       "tipo": "Real"
     },
@@ -469,7 +469,7 @@
     [
       2,
       130.22,
-      0,
+      1,
       351,
       5802,
       6517,
@@ -478,7 +478,7 @@
     [
       3,
       129.47,
-      0,
+      5,
       286,
       5229,
       5944,
@@ -702,7 +702,7 @@
     },
     "lf": {
       "spend": 2500.29,
-      "leads": 17,
+      "leads": 23,
       "impressions": 83149,
       "clicks": 3988,
       "follows": 1500
@@ -721,7 +721,8 @@
         "leads": 51,
         "impressions": 56088,
         "clicks": 1021,
-        "follows": 33
+        "follows": 33,
+        "campaign_id": "120246275376550141"
       },
       {
         "account": "eco",
@@ -734,7 +735,8 @@
         "leads": 14,
         "impressions": 20202,
         "clicks": 280,
-        "follows": 24
+        "follows": 24,
+        "campaign_id": "120247517483910141"
       },
       {
         "account": "eco",
@@ -747,7 +749,8 @@
         "leads": 1,
         "impressions": 4489,
         "clicks": 44,
-        "follows": 3
+        "follows": 3,
+        "campaign_id": "120250109237270141"
       },
       {
         "account": "eco",
@@ -799,7 +802,8 @@
         "leads": 17,
         "impressions": 28825,
         "clicks": 490,
-        "follows": 32
+        "follows": 32,
+        "campaign_id": "120252535428280004"
       },
       {
         "account": "lf",
@@ -825,7 +829,8 @@
         "leads": 6,
         "impressions": 5383,
         "clicks": 124,
-        "follows": 7
+        "follows": 7,
+        "campaign_id": "120252516379430004"
       },
       {
         "account": "lf",
@@ -987,7 +992,8 @@
         "leads": 0,
         "impressions": 3796,
         "clicks": 63,
-        "follows": 1
+        "follows": 1,
+        "campaign_id": "120246275376550141"
       },
       {
         "account": "eco",
@@ -1000,7 +1006,8 @@
         "leads": 0,
         "impressions": 8,
         "clicks": 0,
-        "follows": 0
+        "follows": 0,
+        "campaign_id": "120247517483910141"
       },
       {
         "account": "lf",
@@ -1042,5 +1049,1289 @@
         "follows": 17
       }
     ]
+  },
+  "lead_result_audit": {
+    "period_start": "2026-12-01",
+    "period_end": "2026-12-26",
+    "timezone": "America/Sao_Paulo",
+    "action_report_time": "impression",
+    "attribution": "Meta unified ad-set attribution",
+    "method": "one configured result action per ad set; no summing of lead aliases",
+    "by_account": {
+      "eco": 66,
+      "lf": 23
+    },
+    "by_campaign": {
+      "eco": {
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO]": 51,
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [MQL]": 14,
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [MQL] [TOP 5 FECHAMENTOS]": 1
+      },
+      "lf": {
+        "Venda | [LEADS] [ABERTO] [LP] [PDV]": 6,
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [PDV]": 17
+      }
+    },
+    "by_campaign_day": {
+      "eco": {
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO]": {
+          "2026-12-01": 1,
+          "2026-12-02": 4,
+          "2026-12-03": 2,
+          "2026-12-04": 4,
+          "2026-12-05": 1,
+          "2026-12-06": 1,
+          "2026-12-07": 2,
+          "2026-12-08": 0,
+          "2026-12-09": 2,
+          "2026-12-10": 4,
+          "2026-12-11": 2,
+          "2026-12-12": 2,
+          "2026-12-13": 3,
+          "2026-12-14": 5,
+          "2026-12-15": 5,
+          "2026-12-16": 5,
+          "2026-12-17": 6,
+          "2026-12-18": 2,
+          "2026-12-19": 0,
+          "2026-12-20": 0,
+          "2026-12-21": 0
+        },
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [MQL]": {
+          "2026-12-01": 0,
+          "2026-12-02": 2,
+          "2026-12-03": 1,
+          "2026-12-04": 0,
+          "2026-12-05": 1,
+          "2026-12-06": 2,
+          "2026-12-07": 1,
+          "2026-12-08": 0,
+          "2026-12-09": 1,
+          "2026-12-10": 2,
+          "2026-12-11": 0,
+          "2026-12-12": 0,
+          "2026-12-13": 1,
+          "2026-12-14": 1,
+          "2026-12-15": 0,
+          "2026-12-16": 0,
+          "2026-12-17": 0,
+          "2026-12-18": 2,
+          "2026-12-19": 0
+        },
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [MQL] [TOP 5 FECHAMENTOS]": {
+          "2026-12-01": 1
+        }
+      },
+      "lf": {
+        "Venda | [LEADS] [ABERTO] [LP] [PDV]": {
+          "2026-12-02": 1,
+          "2026-12-03": 5,
+          "2026-12-04": 0,
+          "2026-12-05": 0,
+          "2026-12-06": 0,
+          "2026-12-07": 0,
+          "2026-12-08": 0
+        },
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [PDV]": {
+          "2026-12-03": 0,
+          "2026-12-04": 0,
+          "2026-12-05": 1,
+          "2026-12-06": 0,
+          "2026-12-07": 1,
+          "2026-12-08": 0,
+          "2026-12-09": 0,
+          "2026-12-10": 2,
+          "2026-12-11": 0,
+          "2026-12-12": 3,
+          "2026-12-13": 3,
+          "2026-12-14": 3,
+          "2026-12-15": 3,
+          "2026-12-16": 1,
+          "2026-12-17": 0
+        }
+      }
+    },
+    "adset_result_actions": {
+      "eco": {
+        "120226087536080141": {
+          "campaign_id": "120226087536090141",
+          "adset_name": "00 - Interesses empresa + móveis ADV+",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120226514335060141": {
+          "campaign_id": "120226514335150141",
+          "adset_name": "00 - Mix Base Flávio",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120226514335140141": {
+          "campaign_id": "120226514335150141",
+          "adset_name": "00 - Mix Base Flávio + Marcela",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120226622430440141": {
+          "campaign_id": "120226622430680141",
+          "adset_name": "01 - Interesses empresa",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120226623037240141": {
+          "campaign_id": "120226622430680141",
+          "adset_name": "01 - Aberto Todos",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120226940292060141": {
+          "campaign_id": "120226940292050141",
+          "adset_name": "Venda | [LEAD] [TESTE] [BASE-EXPO] [ADV+] Conjunto de anúncios",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120226943475360141": {
+          "campaign_id": "120226622430680141",
+          "adset_name": "01 - Interesses adms de páginas",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120227240291700141": {
+          "campaign_id": "120227240291680141",
+          "adset_name": "[FEED] Envolvimento IG 60D Visitou + Seguidores",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "pixel_rule": "{\"and\":[{\"event\":{\"eq\":\"Lead\"}},{\"or\":[{\"URL\":{\"i_contains\":\"obrigado-ads\"}}]}]}",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120227757357850141": {
+          "campaign_id": "120227240291680141",
+          "adset_name": "[Story] Envolvimento IG 60D Visitou + Seguidores",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "pixel_rule": "{\"and\":[{\"event\":{\"eq\":\"Lead\"}},{\"or\":[{\"URL\":{\"i_contains\":\"obrigado-ads\"}}]}]}",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120227758116060141": {
+          "campaign_id": "120227758116100141",
+          "adset_name": "Venda | [LEADS] [TESTE] [FORMS CLICKUP] [ABERTO] [ADV+] Conjunto de anúncios",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "WEBSITE_AND_PHONE_CALL",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120227767590410141": {
+          "campaign_id": "120227767590430141",
+          "adset_name": "[FEED] Interesses lojistas",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120227767590460141": {
+          "campaign_id": "120227767590430141",
+          "adset_name": "[STORY] Interesses lojistas",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120227836799930141": {
+          "campaign_id": "120227836799610141",
+          "adset_name": "00 - Interesses empresa + móveis ADV+",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120236856132500141": {
+          "campaign_id": "120236856132510141",
+          "adset_name": "00 - Interesse Empreendedores + Lojista",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120239690876210141": {
+          "campaign_id": "120239690875050141",
+          "adset_name": "AdSet 1 - Proprietários Lojas de Móveis | Interesse Varejo",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "WEBSITE",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120239690877380141": {
+          "campaign_id": "120239690875050141",
+          "adset_name": "AdSet 2 - PME Setor Moveleiro | Empresários",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "WEBSITE",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120239690878500141": {
+          "campaign_id": "120239690875050141",
+          "adset_name": "AdSet 3 - Lookalike 1% [configurar audiência no BM]",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "WEBSITE",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120239690879230141": {
+          "campaign_id": "120239690875050141",
+          "adset_name": "AdSet 4 - Retargeting Visitantes LP [configurar audiência no BM]",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "WEBSITE",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120246275376560141": {
+          "campaign_id": "120246275376550141",
+          "adset_name": "00 - Aberto",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120247517483990141": {
+          "campaign_id": "120247517483910141",
+          "adset_name": "00 - Aberto [MQL]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120248605996960141": {
+          "campaign_id": "120248605954250141",
+          "adset_name": "00 - Aberto [MQL] | Teste 14 Eco Feira",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120248617392130141": {
+          "campaign_id": "120248617354670141",
+          "adset_name": "00 - Sao Paulo | Teste 14 Eco Feira",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120248618142180141": {
+          "campaign_id": "120248618132670141",
+          "adset_name": "00 - Brasil sem Sao Paulo | Criativos validados",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120248729652210141": {
+          "campaign_id": "120248729527440141",
+          "adset_name": "00 - Aberto [MQL] | CE Fortaleza 20km",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120248731309750141": {
+          "campaign_id": "120248729527440141",
+          "adset_name": "00 - Aberto [MQL] | CE",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120248929498060141": {
+          "campaign_id": "120248929498310141",
+          "adset_name": "00 - Aberto 23Km - Campinas",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249009512170141": {
+          "campaign_id": "120249009512180141",
+          "adset_name": "00 - Aberto - Ubá",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249141000920141": {
+          "campaign_id": "120249141000940141",
+          "adset_name": "00 - Aberto Brasil",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249221671360141": {
+          "campaign_id": "120249221671300141",
+          "adset_name": "00 - Aberto [FORMS LEAD] Ads 50%",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249222615100141": {
+          "campaign_id": "120249222615090141",
+          "adset_name": "01 - Aberto Brasil | Grupo Vip [BLACK.MÓVEIS]",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "LEAD",
+            "lead_ads_offsite_conversion_type": "default",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120249273818040141": {
+          "campaign_id": "120249273817970141",
+          "adset_name": "00 - Base [FORMS LEAD] Ads 50%",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249503621640141": {
+          "campaign_id": "120249503621770141",
+          "adset_name": "00 - Aberto [FORMS LEAD] Ads 50%",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249503690290141": {
+          "campaign_id": "120249503690380141",
+          "adset_name": "00 - Aberto [FORMS LEAD] [FORTALEZA] [TRUE MQL] Ads 50%",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249503709910141": {
+          "campaign_id": "120249503709960141",
+          "adset_name": "00 - Aberto [FORMS LEAD] [TRUE MQL] Ads 50%",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249823333480141": {
+          "campaign_id": "120249823333380141",
+          "adset_name": "00 - Aberto [FORMS LEAD] [FORTALEZA] Ads 50%",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249823587990141": {
+          "campaign_id": "120249823588160141",
+          "adset_name": "00 - Aberto [MQL] [CEARÁ]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249824345660141": {
+          "campaign_id": "120249824345780141",
+          "adset_name": "01 - Aberto [MQL] [AD-INAUGURA]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249824391580141": {
+          "campaign_id": "120249824345780141",
+          "adset_name": "00 - Envolvimento IG [MQL] [AD-INAUGURA]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249852519710141": {
+          "campaign_id": "120249852519880141",
+          "adset_name": "00 - Aberto [MQL] [TOP ADS]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249909646610141": {
+          "campaign_id": "120249909440750141",
+          "adset_name": "00 - Aberto [MQL] [CASES]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249909911430141": {
+          "campaign_id": "120249909911250141",
+          "adset_name": "01 - Aberto [MQL] [CASES]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249929851550141": {
+          "campaign_id": "120249909911250141",
+          "adset_name": "00 - Envolvimento IG [MQL] [CASES]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249929937780141": {
+          "campaign_id": "120249909911250141",
+          "adset_name": "01 - Semelhante 1% MQLS ECO [MQL] [CASES] — Cópia",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249929954880141": {
+          "campaign_id": "120249221671300141",
+          "adset_name": "00 - Semelhante 1% MQL [FORMS LEAD] Ads 50%",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120249942211940141": {
+          "campaign_id": "120249824345780141",
+          "adset_name": "00 - Envolvimento IG FLÁVIO [MQL] [AD-INAUGURA]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "pixel_id": "197402409727026",
+            "custom_event_type": "OTHER",
+            "page_id": "106376275746624",
+            "custom_event_str": "MQL",
+            "lead_ads_form_event_source_type": "onsite_crm_single_event",
+            "smart_pse_enabled": false,
+            "ads_signal_source_type": "capi_crm"
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250109285620141": {
+          "campaign_id": "120250109237270141",
+          "adset_name": "00 - Aberto [MQL] [TOP 5 FECHAMENTOS]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250322815930141": {
+          "campaign_id": "120246275376550141",
+          "adset_name": "01 - Aberto | Plano da Virada - Manchete [FORMS]",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250322816490141": {
+          "campaign_id": "120247517483910141",
+          "adset_name": "01 - Aberto | Plano da Virada - Manchete [MQL]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250363229600141": {
+          "campaign_id": "120247517483910141",
+          "adset_name": "02 - Banners | Plano da Virada - Manchete [MQL]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250363230600141": {
+          "campaign_id": "120246275376550141",
+          "adset_name": "02 - Banners | Plano da Virada - Manchete [FORMS]",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250393469010141": {
+          "campaign_id": "120246275376550141",
+          "adset_name": "03 - Caixinha | Plano da Virada [FORMS]",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250393470050141": {
+          "campaign_id": "120247517483910141",
+          "adset_name": "03 - Caixinha | Plano da Virada [MQL]",
+          "optimization_goal": "QUALITY_LEAD",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250470563060141": {
+          "campaign_id": "120246275376550141",
+          "adset_name": "04 - Reels orgânico [FORMS]",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120250509606170141": {
+          "campaign_id": "120250509601610141",
+          "adset_name": "00 - Aberto | Top criativos",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106376275746624",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        }
+      },
+      "lf": {
+        "120252516379440004": {
+          "campaign_id": "120252516379430004",
+          "adset_name": "00 - Aberto",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "1210125149454502",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            },
+            {
+              "event_type": "ENGAGED_VIDEO_VIEW",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "120252535844570004": {
+          "campaign_id": "120252535428280004",
+          "adset_name": "00 - Aberto",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106830775014936",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120252678153760004": {
+          "campaign_id": "120252535428280004",
+          "adset_name": "01 - Teste Público Varejo",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106830775014936",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "120252678155210004": {
+          "campaign_id": "120252535428280004",
+          "adset_name": "02 - Teste Público Empreendedorismo",
+          "optimization_goal": "LEAD_GENERATION",
+          "destination_type": "ON_AD",
+          "promoted_object": {
+            "page_id": "106830775014936",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": null,
+          "result_action_type": "onsite_conversion.lead_grouped"
+        },
+        "23854050149380003": {
+          "campaign_id": "23854050149350003",
+          "adset_name": "00 - Envolvimento IG 180D + Videoviews 95%",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "1210125149454502",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "23854050293720003": {
+          "campaign_id": "23854050149350003",
+          "adset_name": "01 - Interesses Empreendedores e Negócios",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "1210125149454502",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "23854074930800003": {
+          "campaign_id": "23854050149350003",
+          "adset_name": "00 - Envolvimento IG 90D + Seguidores",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "1210125149454502",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        },
+        "23854074993060003": {
+          "campaign_id": "23854050149350003",
+          "adset_name": "01 - Interesses empreendedores e pequenas empresas",
+          "optimization_goal": "OFFSITE_CONVERSIONS",
+          "destination_type": "UNDEFINED",
+          "promoted_object": {
+            "pixel_id": "1210125149454502",
+            "custom_event_type": "LEAD",
+            "smart_pse_enabled": false
+          },
+          "attribution_spec": [
+            {
+              "event_type": "CLICK_THROUGH",
+              "window_days": 7
+            },
+            {
+              "event_type": "VIEW_THROUGH",
+              "window_days": 1
+            }
+          ],
+          "result_action_type": "offsite_conversion.fb_pixel_lead"
+        }
+      }
+    },
+    "updated_at": "2026-12-26T14:32:06-03:00"
   }
 }
