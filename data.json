@@ -1,12 +1,12 @@
 {
-  "atualizado_em": "2027-01-01T18:37:30.455079-03:00",
+  "atualizado_em": "2027-01-01T19:38:31.463941-03:00",
   "eco": 2275.7,
   "lf": 2637.79,
   "total": 4913.49,
   "folga": 86.51,
   "projecao": 4993.49,
   "leads_eco": 0,
-  "leads_lf": 0,
+  "leads_lf": 1,
   "ritmo_eco": 40.0,
   "ritmo_lf": 40.0,
   "ritmo_total": 80.0,
@@ -17,7 +17,7 @@
       "eco": 264.98,
       "lf": 109.2,
       "leads_eco": 0,
-      "leads_lf": 0,
+      "leads_lf": 1,
       "tipo": "Real"
     },
     {
@@ -460,7 +460,7 @@
     [
       1,
       109.2,
-      0,
+      1,
       255,
       3899,
       4426,
@@ -738,7 +738,7 @@
     },
     "lf": {
       "spend": 2637.79,
-      "leads": 0,
+      "leads": 1,
       "impressions": 85512,
       "clicks": 4185,
       "follows": 1692
@@ -1027,14 +1027,14 @@
     "method": "one configured result action per ad set; no summing of lead aliases",
     "by_account": {
       "eco": 0,
-      "lf": 0
+      "lf": 1
     },
     "by_campaign": {
       "eco": {
         "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [OPERAÇÃO VENDA MAIS] [JAN/27]": 0
       },
       "lf": {
-        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [OPERAÇÃO VENDA MAIS] [JAN/27]": 0
+        "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [OPERAÇÃO VENDA MAIS] [JAN/27]": 1
       }
     },
     "by_campaign_day": {
@@ -1045,7 +1045,7 @@
       },
       "lf": {
         "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [OPERAÇÃO VENDA MAIS] [JAN/27]": {
-          "2027-01-01": 0
+          "2027-01-01": 1
         }
       }
     },
@@ -2254,6 +2254,6 @@
         }
       }
     },
-    "updated_at": "2027-01-01T18:37:30-03:00"
+    "updated_at": "2027-01-01T19:38:31-03:00"
   }
 }
