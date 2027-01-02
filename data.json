@@ -1,5 +1,5 @@
 {
-  "atualizado_em": "2027-01-01T23:48:16.982957-03:00",
+  "atualizado_em": "2027-01-02T00:47:29.009833-03:00",
   "eco": 2275.7,
   "lf": 2637.79,
   "total": 4913.49,
@@ -1020,7 +1020,7 @@
   },
   "lead_result_audit": {
     "period_start": "2027-01-01",
-    "period_end": "2027-01-01",
+    "period_end": "2027-01-02",
     "timezone": "America/Sao_Paulo",
     "action_report_time": "impression",
     "attribution": "Meta unified ad-set attribution",
@@ -1040,12 +1040,14 @@
     "by_campaign_day": {
       "eco": {
         "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [OPERAÇÃO VENDA MAIS] [JAN/27]": {
-          "2027-01-01": 0
+          "2027-01-01": 0,
+          "2027-01-02": 0
         }
       },
       "lf": {
         "Venda | [LEADS] [ABERTO] [FORMS-NATIVO] [OPERAÇÃO VENDA MAIS] [JAN/27]": {
-          "2027-01-01": 1
+          "2027-01-01": 1,
+          "2027-01-02": 0
         }
       }
     },
@@ -2254,6 +2256,6 @@
         }
       }
     },
-    "updated_at": "2027-01-01T23:48:16-03:00"
+    "updated_at": "2027-01-02T00:47:29-03:00"
   }
 }
